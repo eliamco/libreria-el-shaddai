@@ -94,6 +94,7 @@ export function pintarContador() {
 }
 document.addEventListener('DOMContentLoaded', iniciar);
 if (document.readyState !== 'loading') iniciar();
+import('./navidad.js').then((m) => m.navidad()).catch(() => {});
 
 // ---- Página del libro: carrito junto al botón de WhatsApp ----
 export async function enlazarLibro(libroViejo) {

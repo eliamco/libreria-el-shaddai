@@ -1,0 +1,9 @@
+/* Decoración de Navidad: se carga solo mientras navidad.js esté activo */
+.navFranja{background:linear-gradient(90deg,#8f1d2c,#b3283a,#8f1d2c)!important;color:#fff!important;letter-spacing:.2px}
+.sliderContenedor{position:relative}
+.navNieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.navRegalo{position:absolute;right:8px;top:8px;z-index:3;background:linear-gradient(135deg,#c0392b,#8f1d2c);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.25);border:1px solid #f3d27a;white-space:nowrap}
+@media(max-width:700px){.navRegalo{font-size:10px;padding:3px 7px;right:6px;top:6px}.navFranja{font-size:12px}}
+/* Franja más delgada */
+.navFranja{padding:4px 12px!important;font-size:13px!important;line-height:1.3!important}
+@media(max-width:700px){.navFranja{padding:3px 10px!important;font-size:12px!important;line-height:1.25!important}}
