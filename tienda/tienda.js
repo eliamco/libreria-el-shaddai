@@ -80,6 +80,9 @@ export function iniciar() {
     document.body.insertAdjacentHTML('beforeend', `<a href="carrito.html" id="carritoFlotante" aria-label="Ver carrito">${CARRO}<b id="carritoN2">0</b></a>`);
   }
   if (menu && !document.getElementById('enlaceCatalogo')) { const ini = menu.querySelector('a'); if (ini) ini.insertAdjacentHTML('afterend', '<a href="index.html?catalogo=1" id="enlaceCatalogo">Catálogo</a>'); }
+  const fb = document.querySelector('.botonFacebookHeader'), car = menu && menu.querySelector('.enlaceCarrito');
+  if (fb && car && fb.parentElement !== menu && matchMedia('(min-width:861px)').matches) menu.insertBefore(fb, car);
+  if (menu && pag === 'trayectoria.html') menu.querySelector('a[href="trayectoria.html"]')?.classList.add('activo');
   pintarContador();
   window.addEventListener('storage', pintarContador);
 }
@@ -163,7 +166,25 @@ function semana(libros) {
   const t = mezclar(libros.filter((l) => l.categoria === 'Biblias de Estudio' && l.stock > 0 && l.imagen), lun).slice(0, 3); if (!t.length) return '';
   return `<section class="pSemana"><div><small>Selección de la semana</small><h2>Biblias de estudio para profundizar</h2><p>Notas, concordancias y comentarios para entender cada pasaje.</p><a href="#" data-cat="Biblias de Estudio">Ver Biblias de estudio</a></div><div class="pTres">${t.map((l) => `<a href="libro.html?id=${esc(l.id)}"><img src="${esc(l.imagen)}" alt="${esc(l.titulo)}" loading="lazy"><b>${esc(l.titulo)}</b></a>`).join('')}</div></section>`;
 }
+const HERO = [
+  ['Coatepeque · desde 1997', 'Biblias, libros y recursos para tu vida de fe', 'Una selección amplia de Biblias de estudio, devocionales y literatura cristiana.', 'Ver catálogo'],
+  ['Nuevas colecciones', 'Un catálogo pensado para bendecir', 'Comentarios, estudios y lecturas para crecer en la Palabra.', 'Explorar'],
+  ['Visítanos', 'Tu librería en el Centro Comercial Internacional', 'Atención personalizada y envíos a todo el país.', 'Ver productos']];
+function arriba(libros) {
+  document.querySelectorAll('.slideBanner .contenidoSlide').forEach((c, i) => {
+    const [e, h, p, b] = HERO[i % 3];
+    c.innerHTML = `<span class="heroEt">${esc(e)}</span><h2 class="heroH">${esc(h)}</h2><p class="heroP">${esc(p)}</p><button type="button" class="heroBtn">${esc(b)}</button>`;
+    c.querySelector('.heroBtn').onclick = () => window.mostrarTodoElCatalogo && window.mostrarTodoElCatalogo();
+  });
+  const barra = document.getElementById('barraFiltros'), ref = document.getElementById('portada');
+  if (barra && ref && !document.getElementById('cabCatalogo')) {
+    const s = document.createElement('section'); s.id = 'cabCatalogo'; s.className = 'cabCatalogo';
+    s.innerHTML = `<div class="cabFila"><h2>Catálogo</h2><span><b>${libros.length}</b> libros disponibles</span></div>`;
+    s.appendChild(barra); ref.before(s);
+  }
+}
 export function portada(libros) {
+  arriba(libros);
   const c = document.getElementById('portada'); if (!c || c.dataset.lista) return;
   const [a, b, d, e] = SECC.map(([k, t]) => fila(libros, k, t));
   c.innerHTML = a + b + htmlDest(libros) + d + e + `<div class="pTodo"><button type="button" id="verTodo">Ver todo el catálogo (${libros.length})</button></div>` + semana(libros);

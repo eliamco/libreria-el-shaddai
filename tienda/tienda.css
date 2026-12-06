@@ -157,3 +157,41 @@ body:has(.tienda) .footer{margin-top:auto}
 .pieGrid>div:nth-child(4){display:none}
 .pTray::before{background:linear-gradient(180deg,rgba(31,45,58,.93),rgba(31,45,58,.82))}
 }
+
+/* ARRIBA: encabezado limpio + texto sobre el slider + cabecera del catálogo */
+.sloganHeader{display:none!important}
+.slideBanner img{height:480px}
+.capaOscura{background:linear-gradient(90deg,rgba(26,39,51,.92) 0%,rgba(26,39,51,.7) 42%,rgba(26,39,51,.15) 100%)!important}
+.contenidoSlide{align-items:flex-start!important;text-align:left!important;justify-content:center!important;padding:0 max(76px,calc((100% - 1200px)/2)) 40px!important;gap:16px}
+.heroEt{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:#f3b765;font-weight:700}
+.heroH{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:64px;line-height:1.02;max-width:640px;text-shadow:none}
+.contenidoSlide .heroP{margin:0;font-size:18px;line-height:1.6;color:#d5dee6;max-width:520px;text-align:left}
+.heroBtn{background:#d97706;color:#1f2933;border:0;border-radius:12px;padding:14px 26px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.cabCatalogo{max-width:1200px;margin:0 auto;padding:34px 20px 6px}
+.cabFila{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.cabFila h2{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;font-weight:600;color:#13202c}
+.cabFila span{font-size:14px;color:#5d6b78}.cabFila b{color:#13202c}
+.cabCatalogo .barraFiltrosSticky{position:static;background:none;padding:0}
+.cabCatalogo .barraFiltrosInterna{padding:0;max-width:none;justify-content:flex-start}
+.cabCatalogo .grupoBusqueda{max-width:none;box-shadow:none;border:1px solid #dfe6ec}
+.cabCatalogo .botonFiltro{border:1px solid #dfe6ec}
+@media(max-width:700px){
+.slideBanner img{height:400px}.contenidoSlide{padding:0 22px 44px!important;gap:12px}.heroH{font-size:36px}.contenidoSlide .heroP{font-size:15px}.heroBtn{padding:12px 22px;font-size:15px}
+.cabCatalogo{padding:24px 14px 4px}.cabFila h2{font-size:32px}
+}
+.slideBanner,.slideBanner img{height:480px!important}
+.heroH{font-size:56px}
+@media(max-width:700px){.slideBanner,.slideBanner img{height:430px!important}.heroH{font-size:34px}}
+/* BARRA superior como el diseño (escritorio): logo | Inicio Catálogo Trayectoria Facebook | Carrito */
+@media(min-width:861px){
+.menuCategorias{flex-wrap:nowrap;gap:8px;padding:12px 40px}
+.menuLinks{flex:1;flex-wrap:nowrap;gap:2px;justify-content:flex-start}
+.menuLinks a:first-child{margin-left:auto}
+.menuLinks a[href="seguimiento.html"],.menuLinks a[href="info.html"]{display:none}
+.menuLinks a:not(.enlaceCarrito){padding:10px 16px;font-size:15px;font-weight:500;border-radius:0;background:none;transform:none;border-bottom:2px solid transparent;white-space:nowrap}
+.menuLinks a:not(.enlaceCarrito):hover{background:none;border-bottom-color:#d97706}
+.menuLinks a.activo{border-bottom-color:#d97706}
+.menuLinks .botonFacebookHeader{background:none;border:0;box-shadow:none;color:#fff}
+.menuLinks .botonFacebookHeader svg{display:none}
+.menuLinks .enlaceCarrito{margin-left:auto}
+}
