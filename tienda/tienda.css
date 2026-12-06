@@ -267,3 +267,5 @@ body:has(.tienda) .footer{margin-top:auto}
 .kCard{border-radius:12px}.kPag button{min-width:36px;height:36px}
 .kLado{gap:10px}
 }
+
+.pImg em,.kTag{z-index:3}

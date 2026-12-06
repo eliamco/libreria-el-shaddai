@@ -66,9 +66,6 @@ function actualizarVista() {
   if (volver) volver.style.display = !enPortada && filtrosPorDefecto() ? "" : "none";
 }
 
-window.verCategoria = (c) => verCategoria(c);
-window.mostrarTodoElCatalogo = () => mostrarTodoElCatalogo();
-window.volverALaPortada = () => volverALaPortada();
 function parametrosInicio() {}
 function mostrarTodoElCatalogo() {
   location.href = 'catalogo.html';
