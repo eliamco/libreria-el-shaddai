@@ -100,6 +100,10 @@ export async function enlazarLibro(libroViejo) {
   try { const m = document.getElementById('migas'); if (m && libroViejo) m.innerHTML = `<a href="index.html">Inicio</a><i>›</i><a href="catalogo.html">Catálogo</a>${libroViejo.categoria ? `<i>›</i><a href="catalogo.html?cat=${encodeURIComponent(libroViejo.categoria)}">${esc(libroViejo.categoria)}</a>` : ''}<i>›</i><span>${esc(libroViejo.titulo)}</span>`; } catch {}
   let l; try { l = porId(await catalogo(), libroViejo.id); } catch { return; }
   if (!l || l.precio == null) return;
+  if (l.normal) $$('.precioEstadoWrap .detallePrecioNuevo').forEach((p) => {
+    if (p.dataset.of) return; p.dataset.of = '1';
+    p.insertAdjacentHTML('beforeend', `<s class="precioTachado">${q(l.normal).replace('.00', '')}</s><span class="etOferta">Oferta</span>`);
+  });
   const max = Math.min(l.stock, 99);
   const instancias = $$('.tarjetaCompra');
   const botonesAgregar = [];
@@ -137,7 +141,7 @@ export async function enlazarLibro(libroViejo) {
   // Barra fija para comprar con el pulgar (solo celular)
   if (l.stock > 0 && botonesAgregar.length) {
     document.body.classList.add('conCompra');
-    document.body.insertAdjacentHTML('beforeend', `<div id="barraCompra"><div class="p"><b>${q(l.precio)}</b><span>Disponible</span></div><button type="button" id="addM" class="botonCarrito">Agregar al carrito</button></div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div id="barraCompra"><div class="p"><b>${q(l.precio)}</b><span>${l.normal ? `<s>${q(l.normal).replace('.00', '')}</s> Oferta` : 'Disponible'}</span></div><button type="button" id="addM" class="botonCarrito">Agregar al carrito</button></div>`);
     $('#addM').onclick = () => { const v = botonesAgregar.find((b) => b.offsetParent) || botonesAgregar[0]; v.click(); const t = $('#addM'); t.textContent = '✓ Agregado'; setTimeout(() => (t.textContent = 'Agregar al carrito'), 1600); };
   }
 }
@@ -273,13 +277,28 @@ function autoCarriles(raiz) {
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(carril);
     const paso = () => {
       if (visible && !document.hidden && Date.now() > pausa && pista.scrollWidth > pista.clientWidth + 8) {
+        const movil = matchMedia('(max-width:700px)').matches, c0 = pista.firstElementChild;
+        const salto = movil && c0 ? c0.getBoundingClientRect().width + 12 : pista.clientWidth;
         if (pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 6) pista.scrollTo({ left: 0, behavior: 'smooth' });
-        else pista.scrollBy({ left: pista.clientWidth, behavior: 'smooth' });
+        else pista.scrollBy({ left: salto, behavior: 'smooth' });
       }
       t = setTimeout(paso, ritmo[i % ritmo.length]);
     };
     t = setTimeout(paso, 2500 + i * 1900);
   });
+}
+// El CSV viejo no trae el precio normal; lo tomamos del JSON para marcar las ofertas
+async function marcarOfertas(raiz) {
+  try {
+    (await catalogo()).forEach((l) => {
+      if (!l.normal || !(l.stock > 0)) return;
+      raiz.querySelectorAll(`a.pCard[href="libro.html?id=${l.id}"]`).forEach((a) => {
+        if (a.dataset.of) return; a.dataset.of = '1';
+        a.querySelector('.pImg')?.insertAdjacentHTML('beforeend', '<em class="pOfTag">Oferta</em>');
+        a.querySelector('.pP')?.insertAdjacentHTML('afterend', `<s class="pTach">${q(l.normal).replace('.00', '')}</s>`);
+      });
+    });
+  } catch {}
 }
 export function portada(libros) {
   arriba(libros);
@@ -295,6 +314,7 @@ export function portada(libros) {
     if (ev.target.id === 'verTodo') window.mostrarTodoElCatalogo && window.mostrarTodoElCatalogo();
   });
   autoCarriles(c);
+  marcarOfertas(c);
   const volver = document.createElement('div'); volver.id = 'volverPortada'; volver.style.display = 'none';
   volver.innerHTML = '<button type="button">← Volver al inicio</button>'; volver.onclick = () => window.volverALaPortada && window.volverALaPortada();
   const cont = document.getElementById('contadorResultados'); cont && cont.before(volver);

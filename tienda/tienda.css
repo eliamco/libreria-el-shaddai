@@ -308,3 +308,33 @@ body.conCompra .pie{padding-bottom:84px}
 .slideBanner img[src$="banner-envio.jpg"]{object-fit:cover;object-position:60% 50%}
 .slideBanner img[src$="banner-biblias.jpg"]{object-fit:cover;object-position:60% 50%}
 .slideBanner img[src$="banner-estudio.jpg"]{object-fit:cover;object-position:60% 50%}
+
+/* Ofertas en portada y página del libro */
+.pImg em.pOfTag{background:#d97706;color:#1f2933;z-index:3}
+.pTx .pTach{margin-left:8px;font-size:15px;font-weight:500;color:#7a8794}
+.precioTachado{margin-left:10px;font-size:18px;font-weight:500;color:#7a8794;align-self:center}
+.etOferta{margin-left:10px;align-self:center;background:#d97706;color:#1f2933;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+
+/* Carriles en teléfono: se desliza con el dedo, se ve parte de la siguiente tarjeta, sin flechas encima de las portadas */
+.pFila{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.pPista{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:700px){
+  .pPista{grid-auto-columns:calc((100% - 12px)/2.25);gap:12px;scroll-behavior:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+  .pFl{display:none}
+  .pCard{border-radius:12px}
+  .pTx{padding:8px 8px 11px;gap:3px}
+  .pTx small{font-size:9px;letter-spacing:.8px}
+  .pTx h3{font-size:13px;min-height:2.6em}
+  .pTx .pP{font-size:17px}
+  .pTx .pTach{font-size:12px;margin-left:5px}
+  .pImg em{font-size:10px;padding:3px 8px;left:6px;top:6px}
+}
+
+/* Barra de compra del teléfono: pegada siempre al borde inferior, también cuando Safari esconde su barra.
+   overflow-x:hidden en html/body hace que iOS la deje flotando; "clip" evita ese problema. */
+@supports (overflow:clip){html,body{overflow-x:clip}}
+@media(max-width:768px){
+  #barraCompra{bottom:0;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  #barraCompra .p span s{color:#7a8794}
+  body.conCompra .pie{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
