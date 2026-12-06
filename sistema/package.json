@@ -1,0 +1,22 @@
+{
+  "name": "elshaddai-sistema",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "importar": "node importador/importar.mjs",
+    "base:crear": "wrangler d1 migrations apply elshaddai --local",
+    "base:cargar": "wrangler d1 execute elshaddai --local --file=salida/datos.sql",
+    "probar": "node --test pruebas/reglas.test.mjs",
+    "usuarios:prueba": "wrangler d1 execute elshaddai --local --file=pruebas/usuarios_prueba.sql",
+    "dev": "wrangler dev --local --port 8787 --var MODO_LOCAL:1"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

@@ -1,4 +1,19 @@
-const url = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF8ZcmA7-6-cAV3nCcfsvS15CmOcsqnC5oMHT7TF5NfxqyW_my3EWpuuTNkR3aqiFeI4XhGhfyzxcA/pub?gid=0&single=true&output=csv";
+const URL_CATALOGO = "https://elshaddai-panel.shaddailib.workers.dev/api/publico/catalogo.csv";
+const URL_HOJA_RESPALDO = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTF8ZcmA7-6-cAV3nCcfsvS15CmOcsqnC5oMHT7TF5NfxqyW_my3EWpuuTNkR3aqiFeI4XhGhfyzxcA/pub?gid=0&single=true&output=csv";
+
+// El catálogo sale del panel; si por algo no responde, se usa la hoja de antes para que la página nunca quede vacía.
+function cargarCatalogo() {
+  return fetch(URL_CATALOGO)
+    .then(res => {
+      if (!res.ok) throw new Error("catálogo no disponible");
+      return res.text();
+    })
+    .then(texto => {
+      if (texto.split("\n").length < 2) throw new Error("catálogo vacío");
+      return texto;
+    })
+    .catch(() => fetch(URL_HOJA_RESPALDO).then(res => res.text()));
+}
 
 const catalogo = document.getElementById("catalogo");
 const buscador = document.getElementById("buscador");
@@ -387,8 +402,7 @@ function aplicarFiltros() {
    CARGA DE DATOS
 ========================= */
 
-fetch(url)
-  .then(res => res.text())
+cargarCatalogo()
   .then(data => {
     const filas = data.split("\n").slice(1);
 

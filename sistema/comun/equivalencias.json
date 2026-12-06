@@ -1,0 +1,24 @@
+{
+  "categoria": { "Teología": ["Teologia"] },
+  "version": {
+    "RVR1960": ["RVR60", "RV60", "RV1960", "RVR 1960", "Reina Valera 1960", "Reina-Valera 1960"]
+  },
+  "editorial": {
+    "B&H Español": ["B&H Publishing", "B&H", "Biblias Holman", "Holman", "Holman Bible Publishers", "B&H Español / Holman Bible Publishers", "Holman Bible Publishers / B&H Español"],
+    "Editorial CLIE": ["CLIE"],
+    "Editorial Vida": ["Vida"],
+    "Sociedades Bíblicas Unidas": ["Sociedades Bíblicas"],
+    "Tyndale": ["Tyndale Español", "Tyndale House Publishers"]
+  },
+  "cubierta": {
+    "Imitación piel": ["Imitación cuero", "Símil piel", "Piel sintética / imitación cuero"],
+    "Imitación piel (leathersoft)": ["Imitación cuero (leathersoft)"],
+    "Tapa blanda": ["Tapa suave"]
+  },
+  "tipo_biblia": {
+    "Biblia de estudio": ["De estudio"],
+    "Con referencias": ["Biblia de referencia"],
+    "Comentario bíblico": ["Comentario Biblico"]
+  },
+  "tipo_impresion": { "Letra mediana": ["Mediana"] }
+}

@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Datos del negocio: nunca se suben a GitHub
+datos/
+salida/
+*.xlsx
+
+# Claves y secretos: nunca se suben a GitHub
+secretos.local.txt

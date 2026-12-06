@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { pedir } from './sesion.mjs';
+let n = 0; const bien = (c, t) => { assert.ok(c, t); console.log(`ok ${++n} - ${t}`); };
+const clave = () => crypto.randomUUID();
+const stock = async (id) => Object.fromEntries((await pedir('admin', `productos/${id}`))[1].existencias.map((e) => [e.sucursal_id, e.cantidad]));
+const id = (await pedir('admin', 'productos'))[1].filter((p) => p.activo).at(-1).id;
+let s = await stock(id);
+const base = { sucursal_id: 1, motivo: 'conteo de prueba' };
+const corregir = (cantidad, antes, extra = {}, quien = 'admin') => pedir(quien, `productos/${id}/existencias`, 'POST', { ...base, accion: 'corregir', cantidad, antes, clave: clave(), ...extra });
+const trasladar = (cantidad, extra = {}) => pedir('admin', `productos/${id}/existencias`, 'POST', { ...base, accion: 'trasladar', destino_id: 2, cantidad, clave: clave(), ...extra });
+
+let [e] = await corregir(s[1] + 5, s[1], {}, 'telefono.cc'); bien(e === 403, 'el teléfono no corrige');
+[e] = await corregir(s[1] + 5, s[1], { motivo: '' }); bien(e === 400, 'pide motivo');
+[e] = await corregir(7, s[1] + 99); bien(e === 409, 'no pisa un cambio que no se vio');
+const c = clave();
+[e] = await corregir(7, s[1], { clave: c }); bien(e === 200 && (await stock(id))[1] === 7, 'corrige la cantidad');
+await corregir(7, s[1], { clave: c }); bien((await stock(id))[1] === 7, 'repetir el envío no suma dos veces');
+[e] = await trasladar(3); let t = await stock(id); bien(e === 200 && t[1] === 4 && t[2] === s[2] + 3, 'traslada entre sucursales');
+[e] = await trasladar(50); const u = await stock(id); bien(e === 409 && u[1] === 4 && u[2] === t[2], 'no traslada más de lo que hay, y no cambia nada');
+[e] = await trasladar(4); bien(e === 200 && (await stock(id))[1] === 0, 'puede trasladar todo');
+[e] = await trasladar(1, { destino_id: 1 }); bien(e === 400, 'destino distinto');
+let [m, j] = await pedir('admin', `productos/${id}/movimientos`); bien(m === 200 && j[0].tipo === 'traslado' && j.some((x) => x.tipo === 'ajuste' && x.nota === 'conteo de prueba' && x.quien === 'Admin de prueba'), 'queda en el historial');
+[e] = await pedir('telefono.cc', `productos/${id}/movimientos`); bien(e === 403, 'historial solo jefatura');
+[e, j] = await pedir('jefe', 'pendientes'); bien(e === 200 && j.length > 0 && 'tipo' in j[0], 'lista de pendientes');
+[e] = await pedir('telefono.cc', 'pendientes'); bien(e === 403, 'pendientes solo jefatura');
+[e, j] = await pedir('subjefe', 'reportes?desde=2026-01-01&hasta=2030-01-01'); bien(e === 200 && j.total === j.sucursales.reduce((a, x) => a + x.total, 0) && j.total === j.pagos.reduce((a, x) => a + x.total, 0) && j.inventario.length === 2, 'reporte cuadra por sucursal y forma de pago');
+[e, j] = await pedir('admin', 'reportes?desde=x&hasta=y'); bien(e === 200 && j.desde === j.hasta, 'fechas malas: usa hoy');
+[e] = await pedir('telefono.cc', 'reportes'); bien(e === 403, 'reportes solo jefatura');

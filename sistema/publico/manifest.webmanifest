@@ -1,0 +1,17 @@
+{
+  "name": "Panel El Shaddai",
+  "short_name": "El Shaddai",
+  "description": "Inventario y ventas de la Librería Cristiana El Shaddai",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#243444",
+  "theme_color": "#243444",
+  "lang": "es",
+  "icons": [
+    {"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icono-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
