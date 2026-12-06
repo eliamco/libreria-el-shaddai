@@ -472,3 +472,19 @@ a.aviso{text-decoration:none;font-size:14px;font-weight:600;min-height:52px}a.av
 /* Como app instalada: el contenido no queda debajo de la hora y la batería */
 .barraSuperior{padding-top:calc(7px + env(safe-area-inset-top))}
 .ingreso{padding-top:calc(28px + env(safe-area-inset-top))}
+
+/* Pedidos web */
+.pedidoWeb{display:block;text-decoration:none;color:inherit;transition:transform var(--transicion),box-shadow var(--transicion)}
+.pedidoWeb:hover{transform:translateY(-2px);box-shadow:var(--sombra-md)}
+.pedidoWeb header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pedidoWeb header small{display:block;color:var(--texto-suave);font-size:13px;margin-top:3px}
+.pedidoWeb header strong{font-size:20px;color:#13202c;white-space:nowrap}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle;background:#eef2f6;color:var(--azul)}
+.chip.e-nuevo{background:#fdf1e1;color:#8a4b04}
+.chip.e-confirmado,.chip.e-preparando{background:#e6eef6;color:#244a6b}
+.chip.e-enviado,.chip.e-listo{background:#e9f3ec;color:#22593a}
+.chip.e-entregado{background:#f2f7f3;color:var(--verde)}
+.chip.e-cancelado{background:#f5f6f7;color:#6b7280}
+.selector button{white-space:nowrap}
+.selector button .conteo{display:inline-block;min-width:22px;padding:1px 7px;margin-left:4px;font-size:12px;line-height:1.5}
+@media (max-width:600px){.selector{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.selector::-webkit-scrollbar{display:none}.selector button{flex:0 0 auto}}

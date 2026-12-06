@@ -4,7 +4,8 @@ import * as ventas from './ventas.mjs';
 import * as fotos from './fotos.mjs';
 import * as usuarios from './usuarios.mjs';
 import * as gestion from './gestion.mjs';
-import { catalogoCsv } from './publico.mjs';
+import { publico } from './publico.mjs';
+import * as pedidos from './pedidos.mjs';
 
 const responder = (datos, estado = 200, cabeceras = {}) =>
   Response.json(datos, { status: estado, headers: { 'Cache-Control': 'no-store', ...cabeceras } });
@@ -70,6 +71,15 @@ async function atender(peticion, env) {
   if (stock?.[2] === 'existencias' && metodo === 'POST') return responder(await gestion.existencias(env, usuario, Number(stock[1]), await cuerpo(peticion)));
   if (stock?.[2] === 'movimientos' && metodo === 'GET') return responder(await gestion.movimientos(env, usuario, Number(stock[1])));
 
+  if (ruta === '/api/pedidos' && metodo === 'GET') return responder(await pedidos.listar(env, url.searchParams.get('estado')));
+  const pedido = /^\/api\/pedidos\/(\d+)(\/estado|\/pago)?$/.exec(ruta);
+  if (pedido && !pedido[2] && metodo === 'GET') return responder(await pedidos.ver(env, Number(pedido[1])));
+  if (pedido?.[2] === '/estado' && metodo === 'POST') return responder(await pedidos.cambiarEstado(env, usuario, Number(pedido[1]), await cuerpo(peticion)));
+  if (pedido?.[2] === '/pago' && metodo === 'POST') return responder(await pedidos.confirmarPago(env, usuario, Number(pedido[1]), await cuerpo(peticion)));
+  if (ruta === '/api/avisos' && metodo === 'GET') return responder(await pedidos.avisos(env));
+  const aviso = /^\/api\/avisos\/(\d+)\/avisado$/.exec(ruta);
+  if (aviso && metodo === 'POST') { await cuerpo(peticion); return responder(await pedidos.marcarAvisado(env, Number(aviso[1]))); }
+
   const resolver = /^\/api\/pendientes\/(\d+)\/resolver$/.exec(ruta);
   if (resolver && metodo === 'POST') {
     await cuerpo(peticion);
@@ -87,7 +97,7 @@ export default {
     const foto = /^\/fotos\/(\d+)$/.exec(ruta);
     if (foto && peticion.method === 'GET') return fotos.entregar(env, Number(foto[1]));
     // Lo único público: el catálogo que lee la página (sin sesión, solo lectura).
-    if (ruta === '/api/publico/catalogo.csv' && peticion.method === 'GET') return catalogoCsv(env, new URL(peticion.url).origin);
+    if (ruta.startsWith('/api/publico/')) return publico(peticion, env);
     if (!ruta.startsWith('/api/')) return env.ASSETS.fetch(peticion);
     try {
       return await atender(peticion, env);

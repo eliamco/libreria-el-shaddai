@@ -7,13 +7,14 @@ import { mostrador } from './mostrador.js';
 import { ventas } from './ventas.js';
 import { usuarios } from './usuarios.js';
 import { lote } from './fotos.js';
+import { ordenes, orden } from './ordenes.js';
 import { apagarCamara } from './camara.js';
 
 const app = document.getElementById('app');
-const MENU = [['', 'Inicio'], ['vender', 'Vender'], ['productos', 'Productos'], ['agotados', 'Agotados'], ['entradas', 'Entradas'], ['ventas', 'Ventas']];
+const MENU = [['', 'Inicio'], ['vender', 'Vender'], ['productos', 'Productos'], ['agotados', 'Agotados'], ['ordenes', 'Pedidos web'], ['entradas', 'Entradas'], ['ventas', 'Ventas']];
 // Barra de abajo en el teléfono: lo que más se usa; el resto va en "Más".
 const ABAJO = [['', 'Inicio', 'inicio'], ['productos', 'Productos', 'libro'], ['vender', 'Vender', 'camara'], ['agotados', 'Agotados', 'agotado']];
-const MAS = [['entradas', 'Entradas', 'caja'], ['ventas', 'Ventas', 'recibo'], ['reportes', 'Reportes', 'grafica'], ['usuarios', 'Usuarios', 'personas']];
+const MAS = [['ordenes', 'Pedidos web', 'caja'], ['entradas', 'Entradas', 'caja'], ['ventas', 'Ventas', 'recibo'], ['reportes', 'Reportes', 'grafica'], ['usuarios', 'Usuarios', 'personas']];
 
 const cabecera = (arriba, centro = '', fin = '') => `<header class="headerSticky">
   <div class="barraSuperior">${arriba}</div>
@@ -168,6 +169,8 @@ async function mostrar() {
     else if (vista === 'ventas') await ventas(pantalla);
     else if (vista === 'usuarios') await usuarios(pantalla);
     else if (vista === 'agotados') await pedidos(pantalla);
+    else if (vista === 'ordenes') await ordenes(pantalla);
+    else if (vista === 'orden') await orden(pantalla, Number(id));
     else if (vista === 'reportes') await reportes(pantalla);
     else if (vista === 'pendientes') await pendientes(pantalla);
     else if (vista === 'fotos') await lote(pantalla);

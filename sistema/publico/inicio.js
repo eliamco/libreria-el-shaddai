@@ -5,7 +5,8 @@ import { barras, activarBarras, sumarDias } from './reportes.js';
 
 export async function inicio(pantalla) {
   const { yo } = estado;
-  const [lista, dia] = await Promise.all([cargarProductos(), api('ventas')]);
+  const [lista, dia, web] = await Promise.all([cargarProductos(), api('ventas'), api('pedidos?estado=nuevo')]);
+  const abiertosWeb = ['nuevo', 'confirmado', 'preparando', 'enviado', 'listo'].reduce((s, e) => s + (web.conteos[e] ?? 0), 0);
   const semana = yo.jefatura ? await api(`reportes?desde=${sumarDias(dia.hoy, -6)}&hasta=${dia.hoy}`) : null;
   const activos = lista.filter((p) => p.activo);
   const fecha = new Intl.DateTimeFormat('es-GT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Guatemala' }).format(new Date());
@@ -19,6 +20,8 @@ export async function inicio(pantalla) {
       : '<p class="subInfo">Todavía no hay ventas hoy.</p>'}</section>`;
 
   const atencion = `<section class="bloque"><h2>Requiere atención</h2>
+    ${aviso(web.conteos.nuevo ?? 0, 'Pedidos web nuevos', '#/ordenes')}
+    ${abiertosWeb > (web.conteos.nuevo ?? 0) ? aviso(abiertosWeb - (web.conteos.nuevo ?? 0), 'Pedidos web en proceso', '#/ordenes') : ''}
     ${yo.jefatura ? aviso(activos.filter((p) => p.pendientes).length, 'Productos con pendientes', '#/pendientes') : ''}
     ${aviso(activos.filter((p) => !p.stock_total).length, 'Agotados en las dos sucursales', '#/agotados')}
     ${aviso(activos.filter((p) => !p.visible_web || !p.imagen).length, 'No salen en la página web', '#/productos', 'oculto')}</section>`;
