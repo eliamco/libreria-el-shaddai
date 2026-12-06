@@ -129,7 +129,7 @@ export async function enlazarLibro(libroViejo) {
     const add = caja.querySelector('.add'); botonesAgregar.push(add);
     add.onclick = () => {
       if (ya() + cant > max) { msg.innerHTML = aviso(`Solo hay ${max} disponibles${ya() ? ` y ya tienes ${ya()} en tu carrito` : ''}.`); return; }
-      agregar(l.id, cant, max);
+      agregar(l.id, cant, max); volarAlCarrito(card);
       msg.innerHTML = '<div class="ok">Agregado al carrito. <a href="carrito.html">Ver carrito</a></div>';
     };
     if (ya()) msg.innerHTML = `<div class="ok">Ya tienes ${ya()} en tu carrito. <a href="carrito.html">Ver carrito</a></div>`;
@@ -140,6 +140,29 @@ export async function enlazarLibro(libroViejo) {
     document.body.insertAdjacentHTML('beforeend', `<div id="barraCompra"><div class="p"><b>${q(l.precio)}</b><span>Disponible</span></div><button type="button" id="addM" class="botonCarrito">Agregar al carrito</button></div>`);
     $('#addM').onclick = () => { const v = botonesAgregar.find((b) => b.offsetParent) || botonesAgregar[0]; v.click(); const t = $('#addM'); t.textContent = '✓ Agregado'; setTimeout(() => (t.textContent = 'Agregar al carrito'), 1600); };
   }
+}
+
+// Animación al agregar: la portada vuela hasta el carrito y el contador "late"
+function volarAlCarrito(card) {
+  try {
+    const dest = [$('.enlaceCarrito'), $('#carritoFlotante.visible')].find((e) => e && e.getBoundingClientRect().width > 0);
+    const fotos = $$('#detalleLibro img').filter((i) => i.getBoundingClientRect().width > 120);
+    const ori = fotos[0] || card.querySelector('.add');
+    if (!dest || !ori) return;
+    const a = ori.getBoundingClientRect(), d = dest.getBoundingClientRect();
+    const pulso = () => { for (const b of $$('#carritoN,#carritoN2')) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.5)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' }); dest.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 380 }); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !ori.src) { pulso(); return; }
+    const vuelo = document.createElement('img'); vuelo.src = ori.src; vuelo.alt = '';
+    const w = Math.min(110, a.width), h = w * (a.height / a.width);
+    Object.assign(vuelo.style, { position: 'fixed', left: '0', top: '0', width: w + 'px', height: h + 'px', objectFit: 'cover', borderRadius: '10px', zIndex: 9999, pointerEvents: 'none', boxShadow: '0 12px 28px rgba(0,0,0,.35)' });
+    document.body.appendChild(vuelo);
+    const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - h / 2, x1 = d.left + d.width / 2 - w / 2, y1 = d.top + d.height / 2 - h / 2;
+    const anim = vuelo.animate([
+      { transform: `translate(${x0}px,${y0}px) scale(1)`, opacity: 1 },
+      { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 60}px) scale(.6)`, opacity: 1, offset: .55 },
+      { transform: `translate(${x1}px,${y1}px) scale(.12)`, opacity: .4 }], { duration: 700, easing: 'cubic-bezier(.5,0,.75,.4)' });
+    anim.onfinish = () => { vuelo.remove(); pulso(); };
+  } catch {}
 }
 
 // ---- Portada: "Libros destacados" (2 por día) ----
@@ -183,6 +206,31 @@ function arriba(libros) {
     s.appendChild(barra); ref.before(s);
   }
 }
+// Los carriles avanzan solos, cada uno a su ritmo (no a la vez). Se detienen al tocarlos, con el mouse encima, fuera de pantalla o en otra pestaña.
+function autoCarriles(raiz) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ritmo = [6500, 8200, 9800, 7400];
+  raiz.querySelectorAll('.pCarril').forEach((carril, i) => {
+    const pista = carril.querySelector('.pPista'); if (!pista) return;
+    let pausa = 0, visible = false, t;
+    const quieto = (ms) => { pausa = Date.now() + ms; };
+    carril.addEventListener('mouseenter', () => { pausa = Infinity; });
+    carril.addEventListener('mouseleave', () => quieto(1500));
+    carril.addEventListener('touchstart', () => quieto(12000), { passive: true });
+    carril.addEventListener('focusin', () => { pausa = Infinity; });
+    carril.addEventListener('focusout', () => quieto(1500));
+    carril.addEventListener('click', (e) => { if (e.target.closest('.pFl')) quieto(10000); });
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.4 }).observe(carril);
+    const paso = () => {
+      if (visible && !document.hidden && Date.now() > pausa && pista.scrollWidth > pista.clientWidth + 8) {
+        if (pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 6) pista.scrollTo({ left: 0, behavior: 'smooth' });
+        else pista.scrollBy({ left: pista.clientWidth, behavior: 'smooth' });
+      }
+      t = setTimeout(paso, ritmo[i % ritmo.length]);
+    };
+    t = setTimeout(paso, 2500 + i * 1900);
+  });
+}
 export function portada(libros) {
   arriba(libros);
   const c = document.getElementById('portada'); if (!c || c.dataset.lista) return;
@@ -196,6 +244,7 @@ export function portada(libros) {
     if (v) { ev.preventDefault(); window.verCategoria && window.verCategoria(v.dataset.cat); return; }
     if (ev.target.id === 'verTodo') window.mostrarTodoElCatalogo && window.mostrarTodoElCatalogo();
   });
+  autoCarriles(c);
   const volver = document.createElement('div'); volver.id = 'volverPortada'; volver.style.display = 'none';
   volver.innerHTML = '<button type="button">← Volver al inicio</button>'; volver.onclick = () => window.volverALaPortada && window.volverALaPortada();
   const cont = document.getElementById('contadorResultados'); cont && cont.before(volver);

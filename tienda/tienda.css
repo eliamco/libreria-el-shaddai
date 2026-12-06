@@ -121,7 +121,6 @@ body:has(.tienda) .footer{margin-top:auto}
 .pTrayFija{border-radius:0;margin:0}.pTrayFija .pTrayTx{max-width:1200px;margin:0 auto;padding:44px 20px}.pTrayFija .pTrayTx>*{max-width:620px}
 .testimonios{background:#fff!important;padding:40px 20px 44px!important}.testimonios h2{text-align:left!important;font-family:'Cormorant Garamond',serif;font-weight:600;max-width:1200px;margin:0 auto 18px!important}.contenedorTestimonios{max-width:1200px;margin:0 auto}.testimonio{background:#f6f8fa!important;box-shadow:none!important;border:0!important}.comillas{display:none!important}
 .pie{background:#1b2733;color:#cfd9e2;margin:0;padding:0}
-.pieFranja{display:flex;flex-wrap:wrap;gap:8px 26px;padding:16px max(20px,calc((100% - 1200px)/2));border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:700;color:#f3b765}
 .pieGrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.4fr;gap:28px;padding:32px max(20px,calc((100% - 1200px)/2))}
 .pieGrid h3{margin:0 0 12px;color:#fff;font-size:14px}.pieGrid a{display:block;color:#9fd0f0;text-decoration:none;font-size:13px;margin:0 0 9px}.pieGrid p{margin:0 0 12px;font-size:12.5px;line-height:1.5;color:#aebccb}.pieGrid p b{display:block;color:#fff}
 .pieMarca img{width:110px;height:auto;margin-bottom:10px}.pieRedes{display:flex;gap:10px}.pieRedes a{width:32px;height:32px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:flex!important;align-items:center;justify-content:center;margin:0!important;color:#fff!important}
@@ -141,7 +140,6 @@ body:has(.tienda) .footer{margin-top:auto}
 .migas span{color:#13202c;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* PIE en celular: compacto */
 @media(max-width:700px){
-.pieFranja{display:none}
 .pieGrid{grid-template-columns:1fr 1fr;gap:18px 14px;padding:24px 18px}
 .pieMarca{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pieMarca img{width:70px;margin:0}.pieMarca p{flex:1 1 160px;margin:0}
 .pieGrid>div:nth-child(5){grid-column:1/-1}
@@ -269,3 +267,22 @@ body:has(.tienda) .footer{margin-top:auto}
 }
 
 .pImg em,.kTag{z-index:3}
+
+.kPag button{display:inline-flex;align-items:center;justify-content:center;padding:0 6px;text-align:center;color:#13202c;line-height:1}
+.kPag button.on{color:#fff}
+.cabCatalogo .grupoFiltroDesplegable{display:none}
+body.conCompra .pie{padding-bottom:84px}
+/* Pie uniforme: sin franja ni líneas, espacios parejos */
+.pie{padding:44px max(24px,calc((100% - 1200px)/2)) 0}
+.pie .pieGrid{padding:0 0 28px;border:0;gap:32px}
+.pie .pieBase{padding:18px 0 22px;border:0;margin-top:8px;justify-content:center;gap:4px 18px;font-size:12px;color:#8fa0b0;text-align:center}
+.pie .pieBase span{text-align:center}
+.pie .pieGrid>div:not(.pieMarca){padding-top:6px}
+.pie .pieGrid h3{margin:0 0 14px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:#fff}
+.pie .pieGrid a{margin:0 0 10px;font-size:14px}
+.pie .pieGrid p{font-size:13.5px;line-height:1.55}
+.pieMarca{max-width:290px}
+@media(max-width:700px){.pie{padding:28px 18px 0}.pie .pieGrid{padding:0 0 18px;gap:22px 14px}.pie .pieBase{padding:14px 0 18px;flex-direction:column;margin-top:0}}
+
+.pie .pieFranja{display:flex;flex-wrap:wrap;gap:8px 30px;padding:0 0 26px;margin:0;color:#f3b765;font-size:12.5px;font-weight:700;border:0}
+@media(max-width:700px){.pie .pieFranja{gap:6px 18px;padding-bottom:18px;font-size:11.5px}}
