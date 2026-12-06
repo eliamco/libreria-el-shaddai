@@ -9,7 +9,7 @@ function franja() {
   const b = document.querySelector('.barraSuperior');
   if (!b || b.dataset.nav) return;
   b.dataset.nav = '1';
-  b.innerHTML = matchMedia('(max-width:700px)').matches ? '🎄 Feliz Navidad &nbsp;|&nbsp; 📦 Envíos nacionales' : '🎄 Feliz Navidad &nbsp;|&nbsp; 📦 Envíos nacionales &nbsp;|&nbsp; WhatsApp: 3099-6688';
+  b.innerHTML = matchMedia('(max-width:700px)').matches ? '🎄 Felices fiestas &nbsp;|&nbsp; 📦 Envíos nacionales' : '🎄 Felices fiestas &nbsp;|&nbsp; 📦 Envíos nacionales &nbsp;|&nbsp; WhatsApp: 3099-6688';
   b.classList.add('navFranja');
 }
 
