@@ -95,7 +95,7 @@ a,button,.opcion,[data-e],[data-s],[data-pg]{touch-action:manipulation}
   .cat-side.abierto{display:flex!important}
   .cat-lay{gap:16px!important}
   .cat-grid,.grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
-  .cat-grid .card>div:first-child,.grid .card>div:first-child{height:170px!important}
+  
   .card h3{font-size:14px!important}
   .card span[style*="font-size:22px"]{font-size:18px!important}
   /* ficha del libro */
@@ -164,3 +164,24 @@ a,button,.opcion,[data-e],[data-s],[data-pg]{touch-action:manipulation}
   .it .fila{margin-top:8px}
 }
 @media(max-width:760px){#f .btn{flex:1 1 100%}}
+
+/* Ancho completo: los fondos llegan a los bordes y el contenido queda centrado */
+body{background:#f6f8fa;margin:0}
+body>div[style*="max-width:1440px"]{max-width:none!important}
+.pad{padding-left:max(48px,calc((100% - 1296px)/2))!important;padding-right:max(48px,calc((100% - 1296px)/2))!important}
+.hero .tx{padding-left:max(96px,calc((100% - 1296px)/2 + 48px))!important}
+.tray-tx{padding-left:max(48px,calc((100% - 1296px)/2))!important}
+@media(max-width:760px){.pad,.hero .tx,.tray-tx{padding-left:20px!important;padding-right:20px!important}.hero .tx{padding-right:24px!important}}
+.hero .tx{max-width:none!important;box-sizing:border-box}
+.hero .tx>*{max-width:640px}
+@media(max-width:1100px){
+  header.pad{flex-wrap:nowrap!important;gap:12px!important}
+  header .nav{flex-wrap:nowrap!important;font-size:14px!important}
+  header .nav a{padding:10px 10px!important;white-space:nowrap}
+  header .cart-t{display:none}
+}
+#orden{width:auto;flex:0 0 240px}
+#filtrosBtn{flex:0 0 auto}
+@media(max-width:760px){#orden{width:auto;flex:1 1 0!important}}
+
+.card .portada{height:auto!important}

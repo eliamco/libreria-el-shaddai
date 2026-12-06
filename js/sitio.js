@@ -50,7 +50,7 @@ export function pintarContador() {
 export function tarjeta(l, alto = 230) {
   const agot = l.stock <= 0;
   return `<a href="libro.html?id=${l.id}" class="card${agot ? ' agotada' : ''}" style="background:#fff;border:1px solid #e8edf2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative">
-<div style="height:${alto}px;background:#e6ecf1;display:flex;align-items:center;justify-content:center;overflow:hidden">${l.fotos?.[0] ? `<img src="${esc(foto(l.fotos[0], 400))}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">` : ICONO}</div>
+<div class="portada" style="aspect-ratio:3/4;background:#eef2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;box-sizing:border-box">${l.fotos?.[0] ? `<img src="${esc(foto(l.fotos[0], 400))}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(36,52,68,.2))">` : ICONO}</div>
 ${l.normal && !agot ? '<span style="position:absolute;left:12px;top:12px;background:#d97706;color:#1f2933;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px">Oferta</span>' : ''}
 ${agot ? '<span style="position:absolute;left:12px;top:12px;background:#243444;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px">Agotado</span>' : ''}
 <div style="padding:16px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5d6b78;font-weight:600">${esc(l.categoria)}</span>

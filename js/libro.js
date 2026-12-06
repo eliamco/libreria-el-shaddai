@@ -6,7 +6,12 @@ app.innerHTML = '<div style="padding:80px 48px;text-align:center;color:#5d6b78">
 let libros; try { libros = await catalogo(); } catch { app.innerHTML = '<div style="padding:80px 48px;text-align:center;color:#8c1d1d">No pudimos cargar el libro. Intenta de nuevo en un momento.</div>'; throw 0; }
 const l = porId(libros, id);
 if (!l) { app.innerHTML = '<div style="padding:80px 48px;text-align:center"><h1 style="font-family:\'Cormorant Garamond\',serif;font-size:42px">Ese libro ya no está disponible</h1><p><a class="btn" href="catalogo.html" style="background:#243444;color:#fff">Ver el catálogo</a></p></div>'; throw 0; }
-document.title = `${l.titulo} · Librería Cristiana El Shaddai`;
+document.title = `${l.titulo} | Librería Cristiana El Shaddai`;
+{ const d = (l.descripcion || `${l.titulo}${l.autor ? ' de ' + l.autor : ''}. Disponible en Librería Cristiana El Shaddai, Coatepeque, Guatemala.`).replace(/\s+/g, ' ').slice(0, 155);
+  const m = (sel, v) => document.querySelector(sel)?.setAttribute('content', v);
+  m('meta[name=description]', d); m('meta[property="og:title"]', l.titulo); m('meta[property="og:description"]', d); m('meta[name="twitter:title"]', l.titulo);
+  if (l.fotos?.[0]) { m('meta[property="og:image"]', foto(l.fotos[0], 800)); m('meta[name="twitter:image"]', foto(l.fotos[0], 800)); }
+  document.querySelector('link[rel=canonical]')?.setAttribute('href', 'https://elshaddailibreria.com/libro.html?id=' + l.id); }
 const nl = (s) => esc(s).replace(/\r\n|\r|\n/g, '<br>');
 const agot = l.stock <= 0;
 const enCarro = () => leerCarrito().find((i) => i.id === l.id)?.n || 0;
@@ -38,7 +43,7 @@ function galeria() {
   const f = l.fotos?.length ? l.fotos : [];
   $('#grande').src = f[idx] ? foto(f[idx], 1200) : '';
   if (!f[idx]) $('#grande').replaceWith(Object.assign(document.createElement('div'), { innerHTML: iconoLibro }));
-  $('#mini').innerHTML = f.length > 1 ? f.map((u, i) => `<button data-i="${i}" style="flex:1;aspect-ratio:1;border-radius:12px;background:#e6ecf1;border:2px solid ${i === idx ? '#d97706' : 'transparent'};padding:0;overflow:hidden;cursor:pointer"><img src="${esc(foto(u, 300))}" alt="" style="width:100%;height:100%;object-fit:cover"></button>`).join('') : '';
+  $('#mini').innerHTML = f.length > 1 ? f.map((u, i) => `<button data-i="${i}" style="flex:1;aspect-ratio:1;border-radius:12px;background:#e6ecf1;border:2px solid ${i === idx ? '#d97706' : 'transparent'};padding:0;overflow:hidden;cursor:pointer"><img src="${esc(foto(u, 300))}" alt="" style="width:100%;height:100%;object-fit:contain"></button>`).join('') : '';
 }
 $('#mini').onclick = (e) => { const b = e.target.closest('button'); if (b) { idx = Number(b.dataset.i); galeria(); } };
 galeria();
