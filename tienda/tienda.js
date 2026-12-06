@@ -79,7 +79,7 @@ export function iniciar() {
   if (pag !== 'carrito.html' && !document.getElementById('carritoFlotante')) {
     document.body.insertAdjacentHTML('beforeend', `<a href="carrito.html" id="carritoFlotante" aria-label="Ver carrito">${CARRO}<b id="carritoN2">0</b></a>`);
   }
-  if (menu && !document.getElementById('enlaceCatalogo')) { const ini = menu.querySelector('a'); if (ini) ini.insertAdjacentHTML('afterend', '<a href="index.html?catalogo=1" id="enlaceCatalogo">Catálogo</a>'); }
+  if (menu && !document.getElementById('enlaceCatalogo')) { const ini = menu.querySelector('a'); if (ini) ini.insertAdjacentHTML('afterend', '<a href="catalogo.html" id="enlaceCatalogo">Catálogo</a>'); }
   const fb = document.querySelector('.botonFacebookHeader'), car = menu && menu.querySelector('.enlaceCarrito');
   if (fb && car && fb.parentElement !== menu && matchMedia('(min-width:861px)').matches) menu.insertBefore(fb, car);
   if (menu && pag === 'trayectoria.html') menu.querySelector('a[href="trayectoria.html"]')?.classList.add('activo');
@@ -97,7 +97,7 @@ if (document.readyState !== 'loading') iniciar();
 
 // ---- Página del libro: carrito junto al botón de WhatsApp ----
 export async function enlazarLibro(libroViejo) {
-  try { const m = document.getElementById('migas'); if (m && libroViejo) m.innerHTML = `<a href="index.html">Inicio</a><i>›</i><a href="index.html?catalogo=1">Catálogo</a>${libroViejo.categoria ? `<i>›</i><a href="index.html?cat=${encodeURIComponent(libroViejo.categoria)}">${esc(libroViejo.categoria)}</a>` : ''}<i>›</i><span>${esc(libroViejo.titulo)}</span>`; } catch {}
+  try { const m = document.getElementById('migas'); if (m && libroViejo) m.innerHTML = `<a href="index.html">Inicio</a><i>›</i><a href="catalogo.html">Catálogo</a>${libroViejo.categoria ? `<i>›</i><a href="catalogo.html?cat=${encodeURIComponent(libroViejo.categoria)}">${esc(libroViejo.categoria)}</a>` : ''}<i>›</i><span>${esc(libroViejo.titulo)}</span>`; } catch {}
   let l; try { l = porId(await catalogo(), libroViejo.id); } catch { return; }
   if (!l || l.precio == null) return;
   const max = Math.min(l.stock, 99);

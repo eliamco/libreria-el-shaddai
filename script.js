@@ -69,18 +69,9 @@ function actualizarVista() {
 window.verCategoria = (c) => verCategoria(c);
 window.mostrarTodoElCatalogo = () => mostrarTodoElCatalogo();
 window.volverALaPortada = () => volverALaPortada();
-function parametrosInicio() {
-  const p = new URLSearchParams(location.search);
-  if (p.get('cat')) verCategoria(p.get('cat'));
-  else if (p.get('catalogo')) mostrarTodoElCatalogo();
-  const e = document.getElementById('enlaceCatalogo');
-  if (e) e.addEventListener('click', (ev) => { ev.preventDefault(); history.replaceState(null, '', 'index.html'); mostrarTodoElCatalogo(); });
-}
+function parametrosInicio() {}
 function mostrarTodoElCatalogo() {
-  verTodoCatalogo = true;
-  actualizarVista();
-  const c = document.getElementById("contadorResultados");
-  if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  location.href = 'catalogo.html';
 }
 
 function volverALaPortada() {
@@ -90,10 +81,7 @@ function volverALaPortada() {
 }
 
 function verCategoria(cat) {
-  filtroCategoria.value = cat;
-  aplicarFiltros();
-  const c = document.getElementById("contadorResultados");
-  if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+  location.href = 'catalogo.html?cat=' + encodeURIComponent(cat);
 }
 
 /* =========================

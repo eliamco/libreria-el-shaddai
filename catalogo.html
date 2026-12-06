@@ -1,41 +1,84 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<title>Catálogo de Biblias y libros cristianos | Librería Cristiana El Shaddai</title>
-<meta name="description" content="Explora Biblias de estudio, libros de teología, devocionales y más. Librería Cristiana El Shaddai, Coatepeque, Guatemala.">
-<meta name="robots" content="index, follow">
-<meta name="author" content="Librería Cristiana El Shaddai">
-<meta property="og:title" content="Catálogo | Librería Cristiana El Shaddai">
-<meta property="og:description" content="Biblias, libros de teología, devocionales y más.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de Biblias, devocionales y libros cristianos. Filtra por categoría, precio y ofertas.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://elshaddailibreria.com/catalogo.html">
+  <meta name="theme-color" content="#243444">
+  <link rel="icon" type="image/png" href="imagenes/logo.png">
+  <title>Catálogo | Librería Cristiana El Shaddai</title>
+<meta property="og:title" content="Librería Cristiana El Shaddai">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://elshaddailibreria.com/catalogo.html">
 <meta property="og:image" content="https://elshaddailibreria.com/imagenes/banner1.jpg">
 <meta property="og:site_name" content="Librería Cristiana El Shaddai">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Catálogo | Librería Cristiana El Shaddai">
-<meta name="twitter:description" content="Biblias, libros de teología, devocionales y más.">
-<meta name="twitter:image" content="https://elshaddailibreria.com/imagenes/banner1.jpg">
-<link rel="icon" type="image/png" href="imagenes/logo.png">
-<link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="me" href="https://www.facebook.com/profile.php?id=100063572199068">
-<link rel="canonical" href="https://elshaddailibreria.com/catalogo.html">
-<meta name="theme-color" content="#243444">
-<link rel="preload" href="fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/sitio.css">
 
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://elshaddailibreria.com/imagenes/banner1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tienda/tienda.css">
 </head>
 <body>
-<div style="width:100%;max-width:1440px;margin:0 auto;background:#f6f8fa">
-<div id="top"></div>
-<div id="cabecera"></div>
-<main id="app"></main>
-<div id="pie"></div>
-<div id="wa"></div>
-</div>
-<script type="module" src="js/catalogo.js"></script>
+
+  <header class="headerSticky">
+    <div class="barraSuperior">
+      📦 Envíos nacionales | WhatsApp: 3099-6688
+    </div>
+
+    <nav class="menuCategorias">
+      <button class="botonMenuMovil" id="botonMenuMovil" aria-label="Abrir menú">
+        ☰
+      </button>
+
+      <div class="logoArea">
+        <img src="imagenes/logo-peq.png" alt="Logo Librería El Shaddai" class="logoMenu">
+        <div class="textoLogo">
+          <span class="subtituloLogo">Librería Online</span>
+          <span class="tituloLogo">El Shaddai</span>
+        </div>
+      </div>
+      <p class="sloganHeader">
+      Sirviendo a la comunidad cristiana desde 1997
+      </p>
+      <div class="menuLinks" id="menuLinks">
+        <a href="index.html">Inicio</a>
+        <a href="trayectoria.html">Nuestra trayectoria</a>
+      </div>
+
+      <a
+        href="https://www.facebook.com/profile.php?id=100063572199068"
+        target="_blank"
+        class="botonFacebookHeader"
+        aria-label="Facebook Librería Cristiana El Shaddai"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.7v8h2.8Z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="app" class="tienda"></main>
+
+  <footer class="pie">
+    <div class="pieFranja"><span>Envíos en todo el país</span><span>Efectivo y transferencias</span><span>Productos originales</span><span>Gran catálogo</span></div>
+    <div class="pieGrid">
+      <div class="pieMarca"><img src="imagenes/logo-peq.png" alt="El Shaddai" loading="lazy"><p>Biblias, libros cristianos y recursos para iglesias y familias.</p><div class="pieRedes"><a href="https://www.facebook.com/profile.php?id=100063572199068" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a><a href="https://wa.me/50230996688" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">✆</a></div></div>
+      <div><h3>La Librería</h3><a href="trayectoria.html">Nuestra trayectoria</a><a href="catalogo.html">Catálogo</a><a href="https://wa.me/50230996688" target="_blank" rel="noopener noreferrer">Contacto</a></div>
+      <div><h3>Ayuda</h3><a href="info.html#pagos">Formas de pago</a><a href="info.html#envios">Envíos</a><a href="info.html#cambios">Cambios y devoluciones</a><a href="seguimiento.html">Seguimiento de pedido</a><a href="info.html#faq">Preguntas frecuentes</a></div>
+      <div><h3>Categorías</h3><a href="catalogo.html?cat=Biblias">Biblias</a><a href="catalogo.html?cat=Biblias%20de%20Estudio">Biblias de Estudio</a><a href="catalogo.html?cat=Damas">Damas</a><a href="catalogo.html?cat=Teolog%C3%ADa">Teología</a><a href="catalogo.html?cat=Devocionales">Devocionales</a></div>
+      <div><h3>Contacto</h3><p><b>Centro Comercial</b>Centro Comercial Internacional (antiguo Palz), Local 49<br>Coatepeque, Quetzaltenango</p><p><b>20 OC</b>Avenida 20 de Octubre y 5a. Calle, Coatepeque</p><p>Teléfono +502 3990-7865<br>WhatsApp +502 3099-6688</p></div>
+    </div>
+    <div class="pieBase"><span>© 2026 Librería Cristiana El Shaddai</span><span>Coatepeque, Guatemala</span></div>
+  </footer>
+
+  <script src="tienda/menu.js" defer></script>
+  <script type="module" src="tienda/catalogo.js"></script>
 </body>
 </html>
