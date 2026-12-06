@@ -192,10 +192,60 @@ function semana(libros) {
 const HERO = [
   ['Coatepeque · desde 1997', 'Biblias, libros y recursos para tu vida de fe', 'Una selección amplia de Biblias de estudio, devocionales y literatura cristiana.', 'Ver catálogo'],
   ['Nuevas colecciones', 'Un catálogo pensado para bendecir', 'Comentarios, estudios y lecturas para crecer en la Palabra.', 'Explorar'],
-  ['Visítanos', 'Tu librería en el Centro Comercial Internacional', 'Atención personalizada y envíos a todo el país.', 'Ver productos']];
+  ['Visítanos', 'Tu librería en el Centro Comercial Internacional', 'Atención personalizada y envíos a todo el país.', 'Ver productos'],
+  ['Para toda la familia', 'Libros para cada etapa de la vida', 'Infantil, juvenil, damas, caballeros y regalos para compartir.', 'Ver libros'],
+  ['Compra fácil', 'Pedí en línea y recibilo en tu casa', 'Armá tu pedido, pagá contra entrega o por transferencia y seguí tu envío.', 'Hacer mi pedido']];
+// Fondo de la primera diapositiva: mosaico inclinado de Biblias; cada cuadro cambia solo con un desvanecido
+function mosaicoBiblias(libros) {
+  const slide = document.querySelector('.slideBanner');
+  if (!slide || slide.querySelector('.mosaico')) return;
+  const pool = libros.filter((l) => l.imagen && l.stock > 0 && /biblia/i.test(l.categoria || ''));
+  const cols = window.matchMedia('(max-width:700px)').matches ? 5 : 7;
+  const n = cols * 3;
+  if (pool.length < n) return;
+  const cola = mezclar(pool, dia());
+  let k = 0;
+  const siguiente = () => cola[k++ % cola.length];
+  const caja = document.createElement('div');
+  caja.className = 'mosaico';
+  caja.setAttribute('aria-hidden', 'true');
+  const grid = document.createElement('div');
+  grid.className = 'mosaicoGrid';
+  grid.style.setProperty('--cols', cols);
+  const crear = (src) => { const im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = src; return im; };
+  const tiles = [];
+  for (let i = 0; i < n; i++) {
+    const t = document.createElement('div'); t.className = 'mTile';
+    const im = crear(siguiente().imagen); im.className = 'on';
+    im.onerror = () => { im.src = siguiente().imagen; };
+    t.appendChild(im); grid.appendChild(t); tiles.push(t);
+  }
+  caja.appendChild(grid);
+  slide.insertBefore(caja, slide.firstChild);
+  const cambiar = (t) => {
+    if (document.hidden) return;
+    const vis = new Set(tiles.map((x) => x.lastChild.src));
+    let l, tries = 0;
+    do { l = siguiente(); tries++; } while (tries < 30 && vis.has(new URL(l.imagen, location.href).href));
+    const nueva = crear(l.imagen);
+    nueva.onload = () => {
+      t.appendChild(nueva);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        nueva.classList.add('on');
+        const vieja = t.firstChild; vieja.classList.remove('on');
+        setTimeout(() => vieja.remove(), 1300);
+      }));
+    };
+  };
+  tiles.forEach((t, i) => {
+    const ciclo = () => { cambiar(t); setTimeout(ciclo, 5000 + Math.random() * 5000); };
+    setTimeout(ciclo, 1500 + i * 450 + Math.random() * 1500);
+  });
+}
 function arriba(libros) {
+  mosaicoBiblias(libros);
   document.querySelectorAll('.slideBanner .contenidoSlide').forEach((c, i) => {
-    const [e, h, p, b] = HERO[i % 3];
+    const [e, h, p, b] = HERO[i % HERO.length];
     c.innerHTML = `<span class="heroEt">${esc(e)}</span><h2 class="heroH">${esc(h)}</h2><p class="heroP">${esc(p)}</p><button type="button" class="heroBtn">${esc(b)}</button>`;
     c.querySelector('.heroBtn').onclick = () => window.mostrarTodoElCatalogo && window.mostrarTodoElCatalogo();
   });
