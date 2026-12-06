@@ -205,7 +205,7 @@ function mosaicoBiblias(libros) {
   if (!slide || slide.querySelector('.mosaico')) return;
   const pool = libros.filter((l) => l.imagen && l.stock > 0 && /biblia/i.test(l.categoria || ''));
   const cols = window.matchMedia('(max-width:700px)').matches ? 5 : 7;
-  const n = cols * 3;
+  const n = cols * (cols === 5 ? 4 : 3);
   if (pool.length < n) return;
   const cola = mezclar(pool, dia());
   let k = 0;

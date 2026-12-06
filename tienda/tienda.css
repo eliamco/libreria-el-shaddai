@@ -179,7 +179,7 @@ body:has(.tienda) .footer{margin-top:auto}
 }
 .slideBanner,.slideBanner img{height:480px!important}
 .heroH{font-size:56px}
-@media(max-width:700px){.slideBanner,.slideBanner img{height:430px!important}.heroH{font-size:34px}}
+@media(max-width:700px){.slideBanner,.slideBanner img{height:360px!important}.heroH{font-size:30px;line-height:1.12}.heroP{font-size:15px}}
 /* BARRA superior como el diseño (escritorio): logo | Inicio Catálogo Trayectoria Facebook | Carrito */
 @media(min-width:861px){
 .menuCategorias{flex-wrap:nowrap;gap:8px;padding:12px 40px}
@@ -337,4 +337,9 @@ body.conCompra .pie{padding-bottom:84px}
   #barraCompra{bottom:0;transform:translate3d(0,0,0);-webkit-transform:translate3d(0,0,0);will-change:transform;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   #barraCompra .p span s{color:#7a8794}
   body.conCompra .pie{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+
+@media(max-width:700px){
+  .mosaicoGrid{top:-14%;left:-22%;width:144%;gap:8px}
+  .contenidoSlide{padding-bottom:30px}
 }
