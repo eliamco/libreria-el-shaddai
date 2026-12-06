@@ -562,7 +562,7 @@ function anteriorSlide() {
 function iniciarSliderAutomatico() {
   intervaloSlider = setInterval(() => {
     siguienteSlide();
-  }, 4500);
+  }, 8000);
 }
 
 function reiniciarSliderAutomatico() {
