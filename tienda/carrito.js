@@ -34,7 +34,7 @@ function pintar() {
   const ls = lineas();
   if (!ls.length) {
     document.body.classList.remove('conCompra'); $('#barraCompra')?.remove();
-    app.innerHTML = `<section class="pad" style="padding:80px 48px;text-align:center;background:#f6f8fa"><h1 style="font-family:'Cormorant Garamond',serif;font-size:46px;margin:0 0 10px;color:#13202c">Tu carrito está vacío</h1>${quitados.length ? `<p style="color:#8a4b00">Quitamos de tu carrito lo que ya no está disponible: ${quitados.map(esc).join(', ')}.</p>` : '<p style="color:#5d6b78">Agrega libros desde el catálogo para armar tu pedido.</p>'}<a class="btn" href="catalogo.html" style="background:#243444;color:#fff">Ver el catálogo</a></section>`;
+    app.innerHTML = `<section class="vacio"><div class="vacioCaja"><h1>Tu carrito está vacío</h1>${quitados.length ? `<p style="color:#8a4b00">Quitamos de tu carrito lo que ya no está disponible: ${quitados.map(esc).join(', ')}.</p>` : '<p style="color:#5d6b78">Agrega libros desde el catálogo para armar tu pedido.</p>'}<a class="btn" href="index.html?catalogo=1" style="background:#243444;color:#fff">Ver el catálogo</a></div></section>`;
     return;
   }
   const sucOk = (s) => ls.every(({ l, n }) => l[s.k] >= n);

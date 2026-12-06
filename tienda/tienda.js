@@ -79,6 +79,7 @@ export function iniciar() {
   if (pag !== 'carrito.html' && !document.getElementById('carritoFlotante')) {
     document.body.insertAdjacentHTML('beforeend', `<a href="carrito.html" id="carritoFlotante" aria-label="Ver carrito">${CARRO}<b id="carritoN2">0</b></a>`);
   }
+  if (menu && !document.getElementById('enlaceCatalogo')) { const ini = menu.querySelector('a'); if (ini) ini.insertAdjacentHTML('afterend', '<a href="index.html?catalogo=1" id="enlaceCatalogo">Catálogo</a>'); }
   pintarContador();
   window.addEventListener('storage', pintarContador);
 }
@@ -93,6 +94,7 @@ if (document.readyState !== 'loading') iniciar();
 
 // ---- Página del libro: carrito junto al botón de WhatsApp ----
 export async function enlazarLibro(libroViejo) {
+  try { const m = document.getElementById('migas'); if (m && libroViejo) m.innerHTML = `<a href="index.html">Inicio</a><i>›</i><a href="index.html?catalogo=1">Catálogo</a>${libroViejo.categoria ? `<i>›</i><a href="index.html?cat=${encodeURIComponent(libroViejo.categoria)}">${esc(libroViejo.categoria)}</a>` : ''}<i>›</i><span>${esc(libroViejo.titulo)}</span>`; } catch {}
   let l; try { l = porId(await catalogo(), libroViejo.id); } catch { return; }
   if (!l || l.precio == null) return;
   const max = Math.min(l.stock, 99);
@@ -164,7 +166,7 @@ function semana(libros) {
 export function portada(libros) {
   const c = document.getElementById('portada'); if (!c || c.dataset.lista) return;
   const [a, b, d, e] = SECC.map(([k, t]) => fila(libros, k, t));
-  c.innerHTML = a + b + htmlDest(libros) + d + e + `<div class="pTodo"><button type="button" id="verTodo">Ver todo el catálogo (${libros.length})</button></div>` + semana(libros) + `<section class="pTray"><div class="pTrayTx"><small>Nuestra trayectoria · desde 1997</small><h2>Más de 25 años sirviendo a Coatepeque</h2><p>Librería Cristiana El Shaddai fue fundada para ofrecer literatura cristiana, Biblias y recursos espirituales que fortalezcan la fe de iglesias y familias.</p><ul><li><b>Literatura cristiana</b><span>Formación y fe para iglesias y familias.</span></li><li><b>Biblias y recursos</b><span>De estudio, devocionales y más.</span></li><li><b>Atención cercana</b><span>En tienda y por WhatsApp.</span></li></ul><a href="trayectoria.html">Conocer nuestra trayectoria</a></div></section>`;
+  c.innerHTML = a + b + htmlDest(libros) + d + e + `<div class="pTodo"><button type="button" id="verTodo">Ver todo el catálogo (${libros.length})</button></div>` + semana(libros);
   c.dataset.lista = '1';
   c.addEventListener('click', (ev) => {
     const pr = ev.target.closest('.pFl');
