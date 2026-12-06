@@ -1,0 +1,150 @@
+
+export const API = ['localhost', '127.0.0.1'].includes(location.hostname) ? `http://${location.hostname}:8787` : 'https://elshaddai-panel.shaddailib.workers.dev';
+export const WA = '50230996688';
+
+export const q = (c) => 'Q ' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const $ = (s, r = document) => r.querySelector(s);
+export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+export const sinAcentos = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+export function foto(u, ancho = 600) {
+  if (!u) return '';
+  return u.includes('drive.google.com/thumbnail') ? u.replace(/&sz=[^&]*/, '') + `&sz=w${ancho}` : u;
+}
+const ICONO = '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#8da0b1" stroke-width="1.4" aria-hidden="true"><path d="M3 5.5C5 4.5 8 4.5 12 6.5c4-2 7-2 9-1V19c-2-1-5-1-9 1-4-2-7-2-9-1z"></path><path d="M12 6.5V20"></path></svg>';
+export const iconoLibro = ICONO;
+
+// ---------- catálogo ----------
+let _cat;
+export async function catalogo() {
+  if (_cat) return _cat;
+  try {
+    const c = JSON.parse(sessionStorage.getItem('shaddai_cat') || 'null');
+    if (c && Date.now() - c.t < 60000) return (_cat = c.libros);
+  } catch {}
+  const r = await fetch(`${API}/api/publico/catalogo.json`);
+  if (!r.ok) throw new Error('catalogo');
+  const libros = await r.json();
+  try { sessionStorage.setItem('shaddai_cat', JSON.stringify({ t: Date.now(), libros })); } catch {}
+  return (_cat = libros);
+}
+export const porId = (libros, id) => libros.find((l) => l.id === Number(id));
+
+// ---------- carrito ----------
+export const leerCarrito = () => { try { const c = JSON.parse(localStorage.getItem('shaddai_carrito') || '[]'); return Array.isArray(c) ? c.filter((x) => x && x.id && x.n > 0) : []; } catch { return []; } };
+export function guardarCarrito(c) { try { localStorage.setItem('shaddai_carrito', JSON.stringify(c)); } catch {} pintarContador(); }
+export function agregar(id, n = 1, tope = 99) {
+  const c = leerCarrito(); const x = c.find((i) => i.id === id);
+  if (x) x.n = Math.min(tope, x.n + n); else c.push({ id, n: Math.min(tope, n) });
+  guardarCarrito(c);
+}
+
+// ---------- tarjeta de libro ----------
+export function tarjeta(l, alto = 230) {
+  const agot = l.stock <= 0;
+  return `<a href="libro.html?id=${l.id}" class="card${agot ? ' agotada' : ''}" style="background:#fff;border:1px solid #e8edf2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative">
+<div class="portada" style="aspect-ratio:3/4;background:#eef2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;box-sizing:border-box">${l.fotos?.[0] ? `<img src="${esc(foto(l.fotos[0], 400))}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(36,52,68,.2))">` : ICONO}</div>
+${l.normal && !agot ? '<span style="position:absolute;left:12px;top:12px;background:#d97706;color:#1f2933;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px">Oferta</span>' : ''}
+${agot ? '<span style="position:absolute;left:12px;top:12px;background:#243444;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px">Agotado</span>' : ''}
+<div style="padding:16px;display:flex;flex-direction:column;gap:6px;flex:1"><span style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5d6b78;font-weight:600">${esc(l.categoria)}</span>
+<h3 style="margin:0;font-size:16px;line-height:1.35;color:#13202c">${esc(l.titulo)}</h3>
+<div style="margin-top:auto;padding-top:10px;display:flex;align-items:baseline;gap:8px">${l.precio == null ? '<span style="font-size:14px;color:#5d6b78">Consultar precio</span>' : `<span style="font-size:22px;font-weight:700;color:#13202c">${q(l.precio)}</span>`}${l.normal ? `<s style="font-size:14px;color:#7a8794">${q(l.normal)}</s>` : ''}</div></div></a>`;
+}
+
+export const montar = () => {};
+export const aviso = (t, tipo = 'err') => `<div class="${tipo}" role="alert">${esc(t)}</div>`;
+export async function pedirJson(ruta, cuerpo) {
+  let r;
+  try { r = await fetch(API + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) }); }
+  catch { throw new Error('No hay conexión. Intenta otra vez'); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Algo salió mal. Intenta otra vez');
+  return d;
+}
+
+
+// =====================================================================
+//  Piezas que se suman al sitio existente (sin cambiar su diseño)
+// =====================================================================
+const CARRO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg>';
+
+export function iniciar() {
+  const pag = location.pathname.split('/').pop() || 'index.html';
+  const menu = document.getElementById('menuLinks');
+  if (menu && !menu.querySelector('.enlaceCarrito')) {
+    menu.insertAdjacentHTML('beforeend',
+      `<a href="seguimiento.html">Mi pedido</a><a href="info.html">Pagos y envíos</a><a href="carrito.html" class="enlaceCarrito">${CARRO}<span>Carrito</span><b id="carritoN">0</b></a>`);
+  }
+  if (pag !== 'carrito.html' && !document.getElementById('carritoFlotante')) {
+    document.body.insertAdjacentHTML('beforeend', `<a href="carrito.html" id="carritoFlotante" aria-label="Ver carrito">${CARRO}<b id="carritoN2">0</b></a>`);
+  }
+  pintarContador();
+  window.addEventListener('storage', pintarContador);
+}
+export function pintarContador() {
+  const n = leerCarrito().reduce((s, i) => s + i.n, 0);
+  for (const e of $$('#carritoN,#carritoN2')) e.textContent = n;
+  const f = $('#carritoFlotante'); if (f) f.classList.toggle('visible', n > 0);
+  const c = $('#carritoN'); if (c) c.style.display = n ? '' : 'none';
+}
+document.addEventListener('DOMContentLoaded', iniciar);
+if (document.readyState !== 'loading') iniciar();
+
+// ---- Página del libro: carrito junto al botón de WhatsApp ----
+export async function enlazarLibro(libroViejo) {
+  let l; try { l = porId(await catalogo(), libroViejo.id); } catch { return; }
+  if (!l || l.precio == null) return;
+  const max = Math.min(l.stock, 99);
+  const instancias = $$('.tarjetaCompra');
+  const botonesAgregar = [];
+  instancias.forEach((card) => {
+    const wa = card.querySelector('.botonComprarNuevo'); if (!wa) return;
+    const caja = document.createElement('div'); caja.className = 'tiendaCompra';
+    if (l.stock <= 0) {
+      caja.innerHTML = `<div class="avisoLlegada"><b>Avisarme cuando llegue</b><span>Déjanos tu teléfono y te escribimos por WhatsApp cuando vuelva a haber.</span>
+        <input class="campo av-n" placeholder="Tu nombre (opcional)" autocomplete="name"><input class="campo av-t" placeholder="Tu teléfono" inputmode="tel" autocomplete="tel"><input class="av-w" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <div class="av-m"></div><button type="button" class="botonCarrito av-b">Avisarme</button></div>`;
+      wa.before(caja);
+      caja.querySelector('.av-b').onclick = async () => {
+        const b = caja.querySelector('.av-b'), m = caja.querySelector('.av-m'); b.disabled = true; m.innerHTML = '';
+        try { await pedirJson('/api/publico/avisos', { producto_id: l.id, nombre: caja.querySelector('.av-n').value.trim(), telefono: caja.querySelector('.av-t').value, web: caja.querySelector('.av-w').value });
+          m.innerHTML = '<div class="ok">¡Listo! Te avisaremos apenas llegue.</div>'; b.style.display = 'none'; }
+        catch (e) { m.innerHTML = aviso(e.message); b.disabled = false; }
+      };
+      return;
+    }
+    let cant = 1;
+    caja.innerHTML = `<div class="filaCompra"><div class="qty"><button type="button" class="menos" aria-label="Menos">−</button><b class="cant">1</b><button type="button" class="mas" aria-label="Más">+</button></div><button type="button" class="botonCarrito add">${CARRO}<span>Agregar al carrito</span></button></div><div class="msgCarrito"></div>`;
+    wa.before(caja);
+    const msg = caja.querySelector('.msgCarrito');
+    const ya = () => leerCarrito().find((i) => i.id === l.id)?.n || 0;
+    caja.querySelector('.menos').onclick = () => { cant = Math.max(1, cant - 1); caja.querySelector('.cant').textContent = cant; };
+    caja.querySelector('.mas').onclick = () => { cant = Math.min(max, cant + 1); caja.querySelector('.cant').textContent = cant; };
+    const add = caja.querySelector('.add'); botonesAgregar.push(add);
+    add.onclick = () => {
+      if (ya() + cant > max) { msg.innerHTML = aviso(`Solo hay ${max} disponibles${ya() ? ` y ya tienes ${ya()} en tu carrito` : ''}.`); return; }
+      agregar(l.id, cant, max);
+      msg.innerHTML = '<div class="ok">Agregado al carrito. <a href="carrito.html">Ver carrito</a></div>';
+    };
+    if (ya()) msg.innerHTML = `<div class="ok">Ya tienes ${ya()} en tu carrito. <a href="carrito.html">Ver carrito</a></div>`;
+  });
+  // Barra fija para comprar con el pulgar (solo celular)
+  if (l.stock > 0 && botonesAgregar.length) {
+    document.body.classList.add('conCompra');
+    document.body.insertAdjacentHTML('beforeend', `<div id="barraCompra"><div class="p"><b>${q(l.precio)}</b><span>Disponible</span></div><button type="button" id="addM" class="botonCarrito">Agregar al carrito</button></div>`);
+    $('#addM').onclick = () => { const v = botonesAgregar.find((b) => b.offsetParent) || botonesAgregar[0]; v.click(); const t = $('#addM'); t.textContent = '✓ Agregado'; setTimeout(() => (t.textContent = 'Agregar al carrito'), 1600); };
+  }
+}
+
+// ---- Portada: "Libros destacados" (2 por día) ----
+const dia = () => Math.floor((Date.now() - 6 * 3600e3) / 864e5);
+function mezclar(arr, semilla) { const a = [...arr]; let s = (semilla * 2654435761) % 4294967296 || 1; const r = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+export function destacados(libros) {
+  const donde = document.getElementById('contadorResultados'); if (!donde || document.getElementById('destacadosHoy')) return;
+  const hay = libros.filter((l) => l.stock > 0 && l.imagen);
+  const dos = mezclar(hay, dia()).slice(0, 2); if (!dos.length) return;
+  const sec = document.createElement('section'); sec.id = 'destacadosHoy'; sec.className = 'destacadosHoy';
+  sec.innerHTML = `<p class="destEtiqueta">Libros destacados</p><div class="destGrid">${dos.map((l) => `<a class="destTarjeta" href="libro.html?id=${esc(l.id)}"><div class="destTexto"><span class="destCat">${esc(l.categoria)}</span><h3>${esc(l.titulo)}</h3><span class="destBoton">Ver libro</span></div><div class="destPortada"><img src="${esc(l.imagen)}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></a>`).join('')}</div>`;
+  donde.before(sec);
+}

@@ -443,6 +443,7 @@ cargarCatalogo()
 
     aplicarFiltrosSinResetearPagina();
     mostrarPagina();
+    import('./tienda/tienda.js').then(m => m.destacados(libros)).catch(() => {});
   })
   .catch(error => {
     console.error("Error al cargar los libros:", error);

@@ -361,6 +361,8 @@ function mostrarLibro(libro) {
       >
     </a>
   `;
+
+  import('./tienda/tienda.js').then(m => m.enlazarLibro(libro)).catch(() => {});
 }
 
 /* =========================

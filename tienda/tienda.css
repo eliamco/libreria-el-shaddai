@@ -1,0 +1,81 @@
+/* Carrito, pedidos y destacados: se suma a styles.css sin cambiar nada de lo existente */
+
+/* ---- botón del carrito en el menú y flotante ---- */
+.menuLinks .enlaceCarrito{display:inline-flex;align-items:center;gap:8px;background:#d97706;color:#1f2933;font-weight:600;border-radius:999px;padding:9px 16px}
+.menuLinks .enlaceCarrito:hover{background:#e08a1f}
+.enlaceCarrito b{min-width:20px;height:20px;border-radius:10px;background:#243444;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+#carritoFlotante{display:none;position:fixed;left:14px;bottom:20px;z-index:60;min-height:52px;padding:0 18px;border-radius:999px;background:#d97706;color:#1f2933;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.25);text-decoration:none}
+#carritoFlotante.visible{display:inline-flex}
+#carritoFlotante b{min-width:22px;height:22px;border-radius:11px;background:#243444;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+@media(max-width:900px){.menuLinks .enlaceCarrito{justify-content:center}}
+
+/* ---- libro: comprar ---- */
+.tiendaCompra{margin:4px 0 12px;display:flex;flex-direction:column;gap:10px}
+.filaCompra{display:flex;gap:10px;align-items:stretch}
+.tiendaCompra .qty,.tienda .qty{display:flex;align-items:center;border:1px solid #d6dee5;border-radius:12px;background:#fff}
+.tiendaCompra .qty button,.tienda .qty button{width:42px;min-height:44px;background:none;border:0;font-size:20px;color:#3d4a57;cursor:pointer}
+.tiendaCompra .qty b,.tienda .qty b{width:30px;text-align:center}
+.botonCarrito{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 18px;border:0;border-radius:14px;background:#2b6d46;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.botonCarrito:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(43,109,70,.28)}
+.botonCarrito:disabled{opacity:.6}
+.tiendaCompra .ok,.tienda .ok{background:#eaf4ee;color:#22593a;border:1px solid #d3e8da;border-radius:12px;padding:10px 14px;font-size:14px}
+.tiendaCompra .ok a,.tienda .ok a{font-weight:700;text-decoration:underline;color:inherit}
+.tiendaCompra .err,.tienda .err{background:#fdf0f0;color:#8c1d1d;border:1px solid #f0cfcf;border-radius:12px;padding:10px 14px;font-size:14px}
+.avisoLlegada{display:flex;flex-direction:column;gap:10px;background:#f6f8fa;border:1px solid #e3e9ef;border-radius:16px;padding:16px}
+.avisoLlegada span{font-size:14px;color:#5d6b78;line-height:1.5}
+.campo{min-height:48px;width:100%;border-radius:12px;border:1px solid #d6dee5;background:#fff;padding:0 14px;font-size:16px;color:#1f2933;outline:none;font-family:inherit}
+textarea.campo{padding:12px 14px;min-height:96px;resize:vertical}
+.campo:focus{border-color:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+#barraCompra{display:none}
+@media(max-width:768px){
+  body.conCompra .footer{padding-bottom:84px}
+  #barraCompra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid #dfe6ec;padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:12px;align-items:center;box-shadow:0 -6px 18px rgba(26,39,51,.1)}
+  #barraCompra .p{display:flex;flex-direction:column;line-height:1.15}
+  #barraCompra .p b{font-size:20px;color:#13202c}
+  #barraCompra .p span{font-size:12px;color:#5d6b78}
+  body.conCompra #carritoFlotante{bottom:92px}
+  body.conCompra .whatsappFlotante{bottom:92px}
+}
+
+/* ---- destacados (tarjetas horizontales, compactas) ---- */
+.destacadosHoy{max-width:1200px;margin:22px auto 4px;padding:0 20px}
+.destEtiqueta{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d97706;font-weight:700;margin-bottom:10px}
+.destGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.destTarjeta{display:flex;justify-content:space-between;gap:16px;background:#eef3f6;border-radius:18px;padding:18px 18px 18px 22px;text-decoration:none;color:#1f2933;transition:transform .25s,box-shadow .25s;min-height:150px}
+.destTarjeta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,32,.1)}
+.destTexto{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.destCat{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#5d6b78;font-weight:600}
+.destTexto h3{font-size:17px;line-height:1.3;color:#13202c;font-weight:700;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.destBoton{margin-top:auto;align-self:flex-start;background:#2b6d46;color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:10px}
+.destPortada{flex:0 0 92px;height:122px;border-radius:10px;background:#dde5ec;display:flex;align-items:center;justify-content:center;overflow:hidden;align-self:center}
+.destPortada img{width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){.destGrid{grid-template-columns:1fr}.destTarjeta{min-height:0}.destPortada{flex-basis:84px;height:110px}}
+
+/* ---- páginas nuevas: carrito, pedido, seguimiento, info ---- */
+.tienda{background:#f6f8fa;min-height:50vh;font-family:"Inter","Segoe UI",Arial,sans-serif;color:#1f2933}
+.tienda a{text-decoration:none}
+.tienda .pad{padding-left:max(24px,calc((100% - 1200px)/2))!important;padding-right:max(24px,calc((100% - 1200px)/2))!important}
+.tienda .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.tienda .btn:disabled{opacity:.6;cursor:default}
+.tienda .it .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tienda .it .fila{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.tienda .it .fila .precio{margin-left:auto;font-size:18px;color:#13202c;font-weight:700}
+.tienda .h2{font-family:"Cormorant Garamond",Georgia,serif}
+@media(max-width:768px){
+  .tienda .pad{padding-left:16px!important;padding-right:16px!important}
+  .tienda h1.h2{font-size:34px!important}
+  .tienda .car-res{position:static!important;flex:1 1 100%!important}
+  .tienda .it{align-items:flex-start!important;gap:14px!important;flex-wrap:nowrap!important}
+  .tienda .it>a{width:72px!important;height:92px!important}
+  .tienda .qty button{width:44px!important;min-height:44px!important}
+  .tienda input.campo,.tienda textarea.campo{font-size:16px}
+  .tienda #barraCompra{display:flex}
+}
+.tienda,.tienda *{text-align:left}
+.tienda [style*="text-align:center"],.tienda [style*="text-align:center"] *{text-align:center}
+.destTarjeta,.destTarjeta *{text-align:left}
+.destEtiqueta{text-align:left}
+#barraCompra .botonCarrito{flex:1}
+body:has(.tienda){min-height:100vh;display:flex;flex-direction:column}
+body:has(.tienda) .tienda{flex:1 0 auto}
+body:has(.tienda) .footer{margin-top:auto}
