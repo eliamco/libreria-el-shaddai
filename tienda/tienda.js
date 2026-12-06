@@ -140,11 +140,40 @@ export async function enlazarLibro(libroViejo) {
 // ---- Portada: "Libros destacados" (2 por día) ----
 const dia = () => Math.floor((Date.now() - 6 * 3600e3) / 864e5);
 function mezclar(arr, semilla) { const a = [...arr]; let s = (semilla * 2654435761) % 4294967296 || 1; const r = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-export function destacados(libros) {
-  const donde = document.getElementById('contadorResultados'); if (!donde || document.getElementById('destacadosHoy')) return;
+function htmlDest(libros) {
   const hay = libros.filter((l) => l.stock > 0 && l.imagen);
-  const dos = mezclar(hay, dia()).slice(0, 2); if (!dos.length) return;
-  const sec = document.createElement('section'); sec.id = 'destacadosHoy'; sec.className = 'destacadosHoy';
-  sec.innerHTML = `<p class="destEtiqueta">Libros destacados</p><div class="destGrid">${dos.map((l) => `<a class="destTarjeta" href="libro.html?id=${esc(l.id)}"><div class="destTexto"><span class="destCat">${esc(l.categoria)}</span><h3>${esc(l.titulo)}</h3><span class="destBoton">Ver libro</span></div><div class="destPortada"><img src="${esc(l.imagen)}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></a>`).join('')}</div>`;
-  donde.before(sec);
+  const dos = mezclar(hay, dia()).slice(0, 2); if (!dos.length) return '';
+  return `<section id="destacadosHoy" class="destacadosHoy"><p class="destEtiqueta">Libros destacados</p><div class="destGrid">${dos.map((l) => `<a class="destTarjeta" href="libro.html?id=${esc(l.id)}"><div class="destTexto"><span class="destCat">${esc(l.categoria)}</span><h3>${esc(l.titulo)}</h3><span class="destBoton">Ver libro</span></div><div class="destPortada"><img src="${esc(l.imagen)}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></a>`).join('')}</div></section>`;
+}
+export function destacados() {}
+const SECC = [['Biblias de Estudio', 'Biblias de Estudio'], ['Biblias', 'Biblias'], ['Damas', 'Biblias para Damas'], ['Teología', 'Teología']];
+function cartaP(l) {
+  const agot = !(l.stock > 0);
+  const precio = l.precioNumero > 0 ? `<span class="pP">Q ${l.precioNumero}</span>` : '<span class="pC">Consultar</span>';
+  return `<a class="pCard${agot ? ' pAgot' : ''}" href="libro.html?id=${esc(l.id)}"><div class="pImg">${l.imagen ? `<img src="${esc(l.imagen)}" alt="${esc(l.titulo)}" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}${agot ? '<em>Agotado</em>' : ''}</div><div class="pTx"><small>${esc(l.categoria)}</small><h3>${esc(l.titulo)}</h3>${precio}</div></a>`;
+}
+function fila(libros, cat, titulo) {
+  const l = libros.filter((x) => x.categoria === cat); if (!l.length) return '';
+  return `<section class="pFila"><div class="pCab"><h2>${esc(titulo)}</h2><a href="#" data-cat="${esc(cat)}">Ver los ${l.length} →</a></div><div class="pCarril"><button class="pFl pPrev" aria-label="Anterior">‹</button><div class="pPista">${l.map(cartaP).join('')}</div><button class="pFl pNext" aria-label="Siguiente">›</button></div></section>`;
+}
+function semana(libros) {
+  const d = dia(), lun = d - ((d + 3) % 7);
+  const t = mezclar(libros.filter((l) => l.categoria === 'Biblias de Estudio' && l.stock > 0 && l.imagen), lun).slice(0, 3); if (!t.length) return '';
+  return `<section class="pSemana"><div><small>Selección de la semana</small><h2>Biblias de estudio para profundizar</h2><p>Notas, concordancias y comentarios para entender cada pasaje.</p><a href="#" data-cat="Biblias de Estudio">Ver Biblias de estudio</a></div><div class="pTres">${t.map((l) => `<a href="libro.html?id=${esc(l.id)}"><img src="${esc(l.imagen)}" alt="${esc(l.titulo)}" loading="lazy"><b>${esc(l.titulo)}</b></a>`).join('')}</div></section>`;
+}
+export function portada(libros) {
+  const c = document.getElementById('portada'); if (!c || c.dataset.lista) return;
+  const [a, b, d, e] = SECC.map(([k, t]) => fila(libros, k, t));
+  c.innerHTML = a + b + htmlDest(libros) + d + e + `<div class="pTodo"><button type="button" id="verTodo">Ver todo el catálogo (${libros.length})</button></div>` + semana(libros) + `<section class="pTray"><div class="pTrayTx"><small>Nuestra trayectoria · desde 1997</small><h2>Más de 25 años sirviendo a Coatepeque</h2><p>Librería Cristiana El Shaddai fue fundada para ofrecer literatura cristiana, Biblias y recursos espirituales que fortalezcan la fe de iglesias y familias.</p><ul><li><b>Literatura cristiana</b><span>Formación y fe para iglesias y familias.</span></li><li><b>Biblias y recursos</b><span>De estudio, devocionales y más.</span></li><li><b>Atención cercana</b><span>En tienda y por WhatsApp.</span></li></ul><a href="trayectoria.html">Conocer nuestra trayectoria</a></div></section>`;
+  c.dataset.lista = '1';
+  c.addEventListener('click', (ev) => {
+    const pr = ev.target.closest('.pFl');
+    if (pr) { const p = pr.parentElement.querySelector('.pPista'); p.scrollBy({ left: (pr.classList.contains('pNext') ? 1 : -1) * p.clientWidth, behavior: 'smooth' }); return; }
+    const v = ev.target.closest('[data-cat]');
+    if (v) { ev.preventDefault(); window.verCategoria && window.verCategoria(v.dataset.cat); return; }
+    if (ev.target.id === 'verTodo') window.mostrarTodoElCatalogo && window.mostrarTodoElCatalogo();
+  });
+  const volver = document.createElement('div'); volver.id = 'volverPortada'; volver.style.display = 'none';
+  volver.innerHTML = '<button type="button">← Volver al inicio</button>'; volver.onclick = () => window.volverALaPortada && window.volverALaPortada();
+  const cont = document.getElementById('contadorResultados'); cont && cont.before(volver);
 }

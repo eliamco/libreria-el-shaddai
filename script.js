@@ -44,6 +44,50 @@ let slideActual = 0;
 let intervaloSlider;
 
 let restaurarScrollPendiente = false;
+let verTodoCatalogo = false;
+
+/* PORTADA: filas por categoría + destacados. Se muestra mientras no haya búsqueda ni filtros. */
+function filtrosPorDefecto() {
+  return (!buscador || buscador.value.trim() === "")
+    && (!filtroCategoria || filtroCategoria.value === "todas")
+    && (!filtroPrecio || Number(filtroPrecio.value) >= Number(filtroPrecio.max));
+}
+
+function actualizarVista() {
+  const portada = document.getElementById("portada");
+  if (!portada || !portada.dataset.lista) return;
+  const enPortada = !verTodoCatalogo && filtrosPorDefecto();
+  portada.style.display = enPortada ? "" : "none";
+  const cont = document.getElementById("contadorResultados");
+  const main = document.querySelector(".contenidoPrincipal");
+  if (cont) cont.style.display = enPortada ? "none" : "";
+  if (main) main.style.display = enPortada ? "none" : "";
+  const volver = document.getElementById("volverPortada");
+  if (volver) volver.style.display = !enPortada && filtrosPorDefecto() ? "" : "none";
+}
+
+window.verCategoria = (c) => verCategoria(c);
+window.mostrarTodoElCatalogo = () => mostrarTodoElCatalogo();
+window.volverALaPortada = () => volverALaPortada();
+function mostrarTodoElCatalogo() {
+  verTodoCatalogo = true;
+  actualizarVista();
+  const c = document.getElementById("contadorResultados");
+  if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function volverALaPortada() {
+  verTodoCatalogo = false;
+  actualizarVista();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function verCategoria(cat) {
+  filtroCategoria.value = cat;
+  aplicarFiltros();
+  const c = document.getElementById("contadorResultados");
+  if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 /* =========================
    FUNCIONES GENERALES
@@ -234,6 +278,7 @@ function cargarCategoriasDinamicas() {
 ========================= */
 
 function mostrarPagina() {
+  actualizarVista();
   catalogo.innerHTML = "";
 
   const totalPaginas = Math.ceil(librosFiltrados.length / librosPorPagina);
@@ -443,7 +488,7 @@ cargarCatalogo()
 
     aplicarFiltrosSinResetearPagina();
     mostrarPagina();
-    import('./tienda/tienda.js').then(m => m.destacados(libros)).catch(() => {});
+    import('./tienda/tienda.js').then(m => { m.portada(libros); actualizarVista(); }).catch(() => {});
   })
   .catch(error => {
     console.error("Error al cargar los libros:", error);
