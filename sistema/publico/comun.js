@@ -50,6 +50,7 @@ const TRAZOS = {
   candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   ojo: '<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  calendario: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 };
 export const icono = (n) => `<svg class="icono" viewBox="0 0 24 24" aria-hidden="true">${TRAZOS[n]}</svg>`;
 
@@ -76,11 +77,18 @@ export function coincide(p, texto) {
   return /^\d{1,5}(\.\d{1,2})?$/.test(n) && p.precio_vigente_centavos === Math.round(n * 100);
 }
 
+// Primero las de esta sucursal; las de otras sucursales aparecen aparte (por si una empleada viene prestada).
+function opcionesFirma(yo) {
+  const op = (e) => `<option value="${e.id}">${h(e.nombre)}</option>`;
+  const propias = yo.opciones.empleadas.filter((e) => e.sucursal_id === yo.sucursal_id);
+  const otras = yo.opciones.empleadas.filter((e) => e.sucursal_id !== yo.sucursal_id);
+  return propias.map(op).join('') + (otras.length ? `<optgroup label="De otra sucursal">${otras.map(op).join('')}</optgroup>` : '');
+}
 // Nombre y PIN: solo en el teléfono de la sucursal.
 export function firma() {
   const { yo } = estado;
   if (yo.rol !== 'telefono') return '';
-  return `<div class="firma"><label>¿Quién registra?<select name="quien" required><option value="">Elige tu nombre</option>${yo.opciones.empleadas.map((e) => `<option value="${e.id}">${h(e.nombre)}</option>`).join('')}</select></label>
+  return `<div class="firma"><label>¿Quién registra?<select name="quien" required><option value="">Elige tu nombre</option>${opcionesFirma(yo)}</select></label>
     <label>PIN<input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></label></div>`;
 }
 export const leerFirma = (form) => ({ id: form.elements.quien?.value, pin: form.elements.pin?.value });

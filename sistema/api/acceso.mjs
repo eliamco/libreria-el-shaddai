@@ -164,8 +164,9 @@ export async function cambiarClave(peticion, env, usuario, datos) {
 // Quién firma un cambio. En el teléfono de sucursal se pide nombre y PIN.
 export async function responsable(env, usuario, quien) {
   if (usuario.rol !== 'telefono') return usuario;
-  const e = await env.DB.prepare("SELECT * FROM usuarios WHERE id = ? AND rol = 'empleada' AND activo = 1 AND sucursal_id = ?")
-    .bind(Number(quien?.id) || 0, usuario.sucursal_id).first();
+  // Puede firmar en el teléfono de cualquier sucursal: la venta queda en la sucursal del teléfono y con su nombre.
+  const e = await env.DB.prepare("SELECT * FROM usuarios WHERE id = ? AND rol = 'empleada' AND activo = 1")
+    .bind(Number(quien?.id) || 0).first();
   if (!e || !e.pin_hash) throw new Fallo(400, 'Elige tu nombre');
   await gastarIntento(env, e.id, DE_PIN);
   if ((await resumirPin(String(quien.pin ?? '').slice(0, 10), e.pin_sal)) !== e.pin_hash) throw new Fallo(400, 'PIN incorrecto');

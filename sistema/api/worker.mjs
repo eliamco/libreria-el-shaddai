@@ -6,6 +6,8 @@ import * as usuarios from './usuarios.mjs';
 import * as gestion from './gestion.mjs';
 import { publico } from './publico.mjs';
 import * as pedidos from './pedidos.mjs';
+import * as caja from './caja.mjs';
+import * as rrhh from './rrhh.mjs';
 
 const responder = (datos, estado = 200, cabeceras = {}) =>
   Response.json(datos, { status: estado, headers: { 'Cache-Control': 'no-store', ...cabeceras } });
@@ -87,6 +89,8 @@ async function atender(peticion, env) {
     await env.DB.prepare("UPDATE pendientes SET resuelto_en = datetime('now'), resuelto_por = ? WHERE id = ? AND resuelto_en IS NULL").bind(usuario.id, Number(resolver[1])).run();
     return responder({ ok: true });
   }
+  if (ruta.startsWith('/api/caja/')) return responder(await caja.atender(env, usuario, metodo, ruta.slice(10), url, () => cuerpo(peticion)));
+  if (ruta.startsWith('/api/rrhh/')) return responder(await rrhh.atender(env, usuario, metodo, ruta.slice(10), url, () => cuerpo(peticion)));
   throw new Fallo(404, 'No existe');
 }
 

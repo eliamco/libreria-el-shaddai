@@ -9,12 +9,15 @@ import { usuarios } from './usuarios.js';
 import { lote } from './fotos.js';
 import { ordenes, orden } from './ordenes.js';
 import { apagarCamara } from './camara.js';
+import { caja } from './caja.js';
+import { rrhh } from './rrhh.js';
+import { miEspacio } from './personal.js';
 
 const app = document.getElementById('app');
-const MENU = [['', 'Inicio'], ['vender', 'Vender'], ['productos', 'Productos'], ['agotados', 'Agotados'], ['ordenes', 'Pedidos web'], ['entradas', 'Entradas'], ['ventas', 'Ventas']];
+const MENU = [['', 'Inicio'], ['vender', 'Vender'], ['productos', 'Productos'], ['agotados', 'Agotados'], ['ordenes', 'Pedidos web'], ['entradas', 'Entradas'], ['ventas', 'Ventas'], ['caja', 'Caja'], ['mi', 'Mis vacaciones']];
 // Barra de abajo en el teléfono: lo que más se usa; el resto va en "Más".
 const ABAJO = [['', 'Inicio', 'inicio'], ['productos', 'Productos', 'libro'], ['vender', 'Vender', 'camara'], ['agotados', 'Agotados', 'agotado']];
-const MAS = [['ordenes', 'Pedidos web', 'caja'], ['entradas', 'Entradas', 'caja'], ['ventas', 'Ventas', 'recibo'], ['reportes', 'Reportes', 'grafica'], ['usuarios', 'Usuarios', 'personas']];
+const MAS = [['ordenes', 'Pedidos web', 'caja'], ['entradas', 'Entradas', 'caja'], ['ventas', 'Ventas', 'recibo'], ['caja', 'Caja', 'dinero'], ['mi', 'Mis vacaciones', 'calendario'], ['rrhh', 'RR. HH.', 'personas'], ['reportes', 'Reportes', 'grafica'], ['usuarios', 'Usuarios', 'personas']];
 
 const cabecera = (arriba, centro = '', fin = '') => `<header class="headerSticky">
   <div class="barraSuperior">${arriba}</div>
@@ -30,8 +33,8 @@ const pie = '<footer class="footerBottom">© 2026 Librería Cristiana El Shaddai
 export function marco(activo, contenido) {
   const { yo } = estado;
   const sucursal = yo.opciones.sucursales.find((s) => s.id === yo.sucursal_id)?.nombre;
-  const extra = yo.jefatura ? MAS : MAS.filter(([v]) => v !== 'reportes' && v !== 'usuarios');
-  const todo = yo.jefatura ? [...MENU, ['reportes', 'Reportes'], ['usuarios', 'Usuarios']] : MENU;
+  const extra = yo.jefatura ? MAS : MAS.filter(([v]) => !['reportes', 'usuarios', 'rrhh'].includes(v));
+  const todo = yo.jefatura ? [...MENU, ['rrhh', 'RR. HH.'], ['reportes', 'Reportes'], ['usuarios', 'Usuarios']] : MENU;
   const menu = `<div class="menuLinks" id="menuLinks">${todo.map(([v, t]) => `<a href="#/${v}" class="${activo === v ? 'activo' : ''}">${t}</a>`).join('')}</div>`;
   const nombre = `<b>${h(yo.nombre)}</b><small>${ROLES[yo.rol]}</small>`;
   const inicial = `<span class="inicial">${h(yo.nombre.trim()[0] || '?')}</span>`;
@@ -167,6 +170,9 @@ async function mostrar() {
     else if (vista === 'vender') await mostrador(pantalla, 'venta', vigente);
     else if (vista === 'entradas') await mostrador(pantalla, 'entrada', vigente);
     else if (vista === 'ventas') await ventas(pantalla);
+    else if (vista === 'caja') await caja(pantalla);
+    else if (vista === 'rrhh') await rrhh(pantalla);
+    else if (vista === 'mi') await miEspacio(pantalla);
     else if (vista === 'usuarios') await usuarios(pantalla);
     else if (vista === 'agotados') await pedidos(pantalla);
     else if (vista === 'ordenes') await ordenes(pantalla);

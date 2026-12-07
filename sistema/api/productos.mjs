@@ -37,7 +37,7 @@ export async function opciones(env, usuario) {
     todas(env.DB.prepare('SELECT nombre FROM categorias ORDER BY nombre')),
     todas(env.DB.prepare('SELECT campo, valor FROM listas ORDER BY valor')),
     usuario.rol === 'telefono'
-      ? todas(env.DB.prepare("SELECT id, nombre FROM usuarios WHERE rol = 'empleada' AND activo = 1 AND sucursal_id = ? ORDER BY nombre").bind(usuario.sucursal_id))
+      ? todas(env.DB.prepare("SELECT id, nombre, sucursal_id FROM usuarios WHERE rol = 'empleada' AND activo = 1 AND pin_hash IS NOT NULL ORDER BY (sucursal_id = ?) DESC, nombre").bind(usuario.sucursal_id))
       : [],
   ]);
   return { sucursales, categorias: categorias.map((c) => c.nombre), listas: Object.groupBy(listas, (l) => l.campo), empleadas };

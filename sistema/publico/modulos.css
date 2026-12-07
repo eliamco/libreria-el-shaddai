@@ -1,0 +1,71 @@
+/* Caja y Recursos humanos. Solo estilos nuevos; usa los colores y piezas del panel. */
+.pestanas{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pestanas::-webkit-scrollbar{display:none}
+.pestanas a,.pestanas button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #dde4ea;background:#fff;color:var(--azul-oscuro);font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.pestanas .activo{background:var(--azul);border-color:var(--azul);color:#fff}
+.pestanas .num{background:var(--ambar);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.dosCols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.dosCols{grid-template-columns:1fr}}
+.cifras.chicas{grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr))}
+.cifras.chicas .cifra{padding:14px}.cifras.chicas .cifra b{font-size:21px}
+.cifra.verde b{color:var(--verde)}.cifra.rojo b{color:var(--rojo)}
+.articulo{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1px solid #e8edf2;border-radius:14px;background:#fff;cursor:pointer;min-height:56px}
+.articulo:hover{border-color:var(--ambar)}
+.articulo small{display:block;color:var(--texto-suave);font-size:12px;font-weight:500}
+.articulo b{color:#13202c}
+.listaArt{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+.carrito .linea{flex-wrap:wrap}
+.cantidad{display:inline-flex;align-items:center;gap:6px}
+.cantidad button{width:38px;height:38px;border-radius:10px;border:1px solid #dde4ea;background:#fff;font-size:20px;font-weight:700;color:var(--azul-oscuro);cursor:pointer;padding:0}
+.cantidad span{min-width:24px;text-align:center;font-weight:700}
+.pagos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pagos label{flex-direction:row;justify-content:center;align-items:center;min-height:48px;border:1px solid #dde4ea;border-radius:12px;font-size:14px;font-weight:700;color:var(--azul-oscuro);background:#fff;cursor:pointer;text-align:center}
+.pagos input{position:absolute;opacity:0;width:0;height:0}
+.pagos label:has(input:checked){background:var(--azul);color:#fff;border-color:var(--azul)}
+.totalGrande{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--texto-suave);font-weight:600}
+.totalGrande b{font-size:30px;color:#13202c}
+.barraCobrar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5}
+@media(min-width:861px){.barraCobrar{bottom:12px}}
+.etiqueta{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef2f5;color:var(--azul)}
+.etiqueta.verde{background:#e5f3ea;color:#22593a}.etiqueta.ambar{background:#fdf0dc;color:#7a3f05}.etiqueta.rojo{background:#fbe6e6;color:#8c1d1d}
+.tablaScroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tablaScroll table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.tablaScroll th{text-align:left;font-size:12px;color:var(--texto-suave);padding:8px 10px;border-bottom:2px solid #e8edf2;white-space:nowrap}
+.tablaScroll td{padding:10px;border-bottom:1px solid #eef2f5;vertical-align:middle}
+.tablaScroll td.der,.tablaScroll th.der{text-align:right;font-variant-numeric:tabular-nums}
+.rrhhRejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:16px}
+.rrhhTarjeta{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e8edf2;border-radius:var(--radio-lg);padding:20px;box-shadow:var(--sombra-sm);text-decoration:none;color:inherit;transition:transform var(--transicion),box-shadow var(--transicion)}
+.rrhhTarjeta:hover{transform:translateY(-2px);box-shadow:var(--sombra-md)}
+.rrhhTarjeta .pastilla2{width:48px;height:48px;border-radius:14px;background:#eef3f7;color:var(--azul);display:grid;place-items:center;flex:none}
+.rrhhTarjeta .icono{width:24px;height:24px}
+.rrhhTarjeta b{display:block;color:#13202c;font-size:16px}.rrhhTarjeta small{color:var(--texto-suave);font-size:13px}
+.rrhhTarjeta .candadoMini{margin-left:auto;color:var(--ambar)}
+.migas{font-size:14px}.migas a{color:var(--azul);font-weight:700;text-decoration:none}
+.marcas{display:flex;gap:4px;flex-wrap:wrap}
+.marcas button{min-height:38px;padding:0 10px;border-radius:10px;border:1px solid #dde4ea;background:#fff;font-size:13px;font-weight:700;color:var(--azul-oscuro);cursor:pointer}
+.marcas button.on{color:#fff;border-color:transparent}
+.marcas button.on[data-e=presente]{background:var(--verde)}.marcas button.on[data-e=tarde]{background:var(--ambar)}.marcas button.on[data-e=ausente]{background:var(--rojo)}
+.marcas button.on[data-e=permiso],.marcas button.on[data-e=vacaciones],.marcas button.on[data-e=incapacidad],.marcas button.on[data-e=descanso]{background:var(--azul-claro)}
+.estrellas{display:inline-flex;gap:2px;color:var(--ambar);letter-spacing:1px}
+.notas5{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.formFila{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.formFila>*{flex:1 1 150px}
+.editable{width:100%;min-width:78px;min-height:38px;padding:0 8px;font-size:14px;text-align:right}
+@media print{.headerSticky,.barraInferior,.footerBottom,.pestanas,.noImprimir{display:none!important}}
+@media(max-width:600px){#asisT th:nth-child(n+3),#asisT td:nth-child(n+3){display:none}}
+/* Calendario anual de vacaciones */
+.anio{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
+.mes{background:#fff;border:1px solid #e8edf2;border-radius:var(--radio-md);padding:12px}
+.mes>b{display:block;margin-bottom:6px;color:#13202c}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.semana span{font-size:11px;text-align:center;color:var(--texto-suave);font-weight:700}
+.dia{min-height:34px;border:0;border-radius:8px;background:#f3f6f8;color:var(--azul-oscuro);font-size:13px;font-weight:600;cursor:pointer;padding:0;display:inline-grid;place-items:center}
+.dia.pas{background:transparent;color:#aab4bd}
+.dia.bl{background:#fbe6e6;color:#8c1d1d;cursor:not-allowed}
+.dia.oc{background:#fdf0dc;color:#7a3f05}
+.dia.mia{background:var(--verde);color:#fff}
+.dia.sel{background:var(--azul);color:#fff}
+.leyenda{font-size:13px;color:var(--texto-suave);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.leyenda .dia{min-height:22px;width:26px;cursor:default;font-size:11px}
+.barraEleccion{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#e9f1f7;color:var(--azul-oscuro);position:sticky;top:8px;z-index:4}
+.barraEleccion.mala{background:#fdf0f0;color:#8c1d1d}
+.anioNav{flex-wrap:nowrap;align-items:center}.anioNav .boton{padding:0 12px;flex:none}
